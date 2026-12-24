@@ -236,6 +236,36 @@ a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-
 .cert figcaption strong { font-size: 0.9375rem; font-weight: 600; }
 .cert figcaption span { font-size: 0.8125rem; color: var(--muted); }
 
+/* National Technical Qualifications */
+.license-block {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.license-block h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.license-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+.license-list li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.875rem;
+}
+.license-list li strong { font-weight: 600; color: var(--text); }
+.license-list li span { font-size: 0.78rem; color: var(--muted); }
+
 /* Footer */
 .footer { background: var(--surface-warm); border-top: 1px solid var(--border); }
 .footer-inner {

@@ -3,40 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>강민성 | AI Developer Portfolio</title>
-  <meta name="description" content="데이터에서 서비스까지 만드는 AI 개발자 강민성의 포트폴리오" />
+  <title>강민성 | AI 에이전트 · AX · Python 백엔드 포트폴리오</title>
+  <meta name="description" content="AI 에이전트로 반복 업무를 자동화하는 개발자 강민성의 포트폴리오. AI 직원 팀, 2026 비 마이 에이전트 공모전 수상작 RefundGuard KR, Django 식자재 유통 ERP, 온살핌, Death Valley Map." />
+  <link rel="canonical" href="https://cajsf.github.io/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="강민성 포트폴리오" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://cajsf.github.io/" />
+  <meta property="og:title" content="AI 에이전트로 반복 업무를 자동화하는 개발자, 강민성" />
+  <meta property="og:description" content="AI가 맡을 일, 코드로 고정할 일, 사람이 결정할 일을 나눠 설계합니다. AI Agent · AX · Python Backend" />
+  <meta property="og:image" content="https://cajsf.github.io/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,500i&family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="topbar">
     <div class="container topbar-inner">
-      <span class="wordmark">Minseong Kang</span>
-      <nav class="topnav">
-        <a href="#work">현장실습</a>
+      <a class="wordmark" href="#main">Minseong Kang</a>
+      <nav class="topnav" aria-label="주요 메뉴">
         <a href="#projects">프로젝트</a>
+        <a href="#work">현장실습</a>
         <a href="#skills">기술</a>
         <a href="#awards">수상·자격</a>
-        <a class="cta" href="https://github.com/cajsf" target="_blank" rel="noopener">GitHub</a>
+        <a href="#contact">연락</a>
       </nav>
+      <a class="cta" href="https://github.com/cajsf" target="_blank" rel="noopener">GitHub</a>
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="hero">
       <div class="container hero-inner">
-        <p class="eyebrow">AI DEVELOPER · SEJONG UNIV.</p>
-        <h1>데이터에서 서비스까지<br />만드는 개발자, 강민성</h1>
+        <p class="eyebrow">AI Agent · AX · Python Backend</p>
+        <h1>AI 에이전트로 반복 업무를 <br class="wide-only" />자동화하는 개발자, 강민성</h1>
         <p class="hero-sub">
-          데이터를 모으고 다듬어, 실제로 쓰이는 서비스와 업무 자동화로 만듭니다.<br class="wide-only" />
-          디토닉 현장실습에서 지자체 제안용 대시보드, 시민용 서비스, AI 에이전트 팀을 만들었습니다.
+          AI가 맡을 일, 코드로 고정할 일, 사람이 결정할 일을 나눠 설계합니다.
+          공공데이터 업무를 나눠 맡는 AI 직원 팀을 만들었고, 실제 식자재 유통 사업장에서 쓸 ERP를 Python·Django로 만들고 있습니다.
+          2026 비 마이 에이전트 공모전에서 수상했습니다.
         </p>
         <div class="hero-cta">
-          <a class="btn-primary" href="#work">현장실습 프로젝트 보기</a>
+          <a class="btn-primary" href="#projects">대표 프로젝트 보기</a>
           <a class="btn-secondary" href="https://github.com/cajsf" target="_blank" rel="noopener">GitHub 보기</a>
         </div>
+        <p class="hero-contact"><span>세종대학교 인공지능학과</span> <span class="dot">·</span> <a href="mailto:kangminseong5969@gmail.com">kangminseong5969@gmail.com</a></p>
         <svg class="hero-doodle" viewBox="0 0 120 90" fill="none" stroke="#37352f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M18 62 Q17 30 22 27 Q60 22 96 26 Q101 28 100 61 Q100 64 96 64 Q60 67 23 64 Q18 64 18 62 Z" />
           <path d="M12 70 Q60 74 107 70 Q110 74 104 76 Q60 80 15 76 Q9 74 12 70 Z" />
@@ -47,80 +63,178 @@
       </div>
     </section>
 
-    <section id="work" class="section">
+    <section id="projects" class="section">
       <div class="container">
-        <p class="eyebrow">INTERNSHIP</p>
-        <h2>디토닉 BX사업본부 현장실습</h2>
-        <p class="work-intro">2026년 9월부터 12월까지, 지자체·공공기관에 제안할 데이터 서비스를 만들고 반복 업무를 AI 에이전트에게 맡기는 구조를 설계했습니다. 화면마다 원본 데이터의 출처와 기준 시점, 한계를 함께 남겼습니다.</p>
+        <p class="eyebrow">Selected Projects</p>
+        <h2>대표 프로젝트</h2>
+        <p class="work-intro">회사·실사업장 코드와 점검이 끝나지 않은 저장소는 공개하지 않습니다. 대신 상세 페이지에 구조도, 측정 조건, 실패하고 고친 과정, 남은 한계를 적었습니다.</p>
 
-        <article class="case">
-          <div class="case-media">
-            <img src="assets/work/ai-agent.jpg" alt="AI 직원 12명이 팀별 자리에서 일하는 3D 가상 사무실과 팀 현황·대화방 화면" loading="lazy" width="1280" height="720" />
-          </div>
+        <article class="case" id="desk-rpg">
+          <figure class="case-media">
+            <img src="assets/work/ai-agent.webp" alt="AI 직원 12명이 팀별 자리에서 일하는 3D 가상 사무실과 팀 현황·대화방 화면" width="1280" height="720" />
+          </figure>
           <div class="case-body">
-            <p class="case-role">기획·설계·구현·운영 · 커밋 237건 중 208건</p>
+            <p class="case-role">디토닉 현장실습 · 기획·설계·구현·운영 · 커밋 237건 중 208건</p>
             <h3>말로 일을 시키면 AI 직원 팀이 나눠서 해 오는 가상 사무실</h3>
-            <p class="case-desc">공공데이터 수집부터 대시보드·기획서 작성까지 반복되는 업무를 AI 직원 12명(4팀)에게 나눠 맡겼습니다. 팀장 AI가 일을 카드로 쪼개 배정하고, 다른 회사 모델을 쓰는 감사팀 AI가 단계마다 원본과 대조합니다. 일하는 모습은 3D 가상 사무실에서 캐릭터로 보입니다.</p>
+            <p class="case-desc">공공데이터 수집부터 대시보드·기획서 작성까지 반복되는 업무를 AI 직원 12명(4팀)에게 나눠 맡겼습니다. 팀장 AI가 일을 카드로 쪼개 배정하고, 다른 회사 모델을 쓰는 감사팀 AI가 결과를 원본과 대조합니다. 꼭 지킬 규칙은 프롬프트가 아니라 코드로 막았습니다.</p>
             <dl class="case-results">
               <div><dt>사람 승인</dt><dd>6회 → 1회</dd></div>
               <div><dt>기획서 작성 시간</dt><dd>5시간 40분 → 1시간 35분</dd></div>
-              <div><dt>규모</dt><dd>Python 약 2만 8천 줄, 테스트 82개 파일</dd></div>
+              <div><dt>수집 1회 모델 비용</dt><dd>$0.43 → $0.03</dd></div>
             </dl>
-            <p class="card-meta">Hermes Agent · Claude · GPT · Next.js · Docker · SQLite</p>
+            <p class="case-note">같은 주제로 개선 전후를 비교한 프로젝트 기록이며, 반복 실험의 평균은 아닙니다. 3D 사무실 화면은 공개된 DeskRPG를 고쳐 연결했습니다.</p>
+            <p class="card-meta">Hermes Agent · Claude · GPT · Python · Next.js · Docker · SQLite</p>
+            <p class="case-link"><a href="cases/desk-rpg.html" aria-label="구조와 실패 사례 보기, AI 직원 팀">구조와 실패 사례 보기</a><span class="badge">비공개 저장소</span></p>
           </div>
         </article>
 
-        <article class="case">
-          <div class="case-media">
-            <img src="assets/work/death-valley-map.jpg" alt="Death Valley Map에서 성신여대입구역 근처 카페 자리를 골라 폐업 위험 판정을 본 화면" loading="lazy" width="1280" height="720" />
-          </div>
+        <article class="case" id="refundguard">
+          <figure class="case-media">
+            <img src="assets/projects/refundguard-result.webp" alt="60만 원을 내고 31일 이용한 헬스장 회원권의 환불액을 437,238원으로 계산하고 근거를 설명한 RefundGuard KR 답변" loading="lazy" width="1371" height="502" />
+            <figcaption>공모전 빌더 Playground의 실제 답변 화면(일부)</figcaption>
+          </figure>
           <div class="case-body">
-            <p class="case-role">1인 담당 · 기획부터 개발·테스트·문서화까지</p>
-            <h3>서울 공공데이터로 만든 시민용 서비스 2종, Death Valley Map과 문화메이커</h3>
-            <p class="case-desc">Death Valley Map은 인허가 기록 약 125만 건을 건물·층·호 단위 '자리'로 묶어, 같은 자리에서 가게가 얼마나 자주 열고 닫혔는지로 창업 위험을 판정합니다. 문화메이커는 4개 출처의 서울 문화행사 약 1,800건을 매일 모으고, 보고 싶은 행사가 없으면 시민이 직접 제안해 사람을 모을 수 있게 했습니다.</p>
+            <p class="case-role">팀 해루 · 기획~배포 전 과정 단독 개발</p>
+            <h3>학원·헬스장 중도해지 환불액을 근거와 함께 계산하는 에이전트, RefundGuard KR</h3>
+            <p class="case-desc">사용자의 문장과 계약서에서 사실을 뽑는 일은 AI가, 환불액 계산은 Python Decimal 엔진이 맡습니다. AI가 금액을 지어내지 못하게 하고, 법령 기준과 권고 기준을 나눠 근거를 보여 줍니다.</p>
+            <dl class="case-results">
+              <div><dt>수상</dt><dd>2026 비 마이 에이전트 공모전 (20팀 동등 수상)</dd></div>
+              <div><dt>검증</dt><dd>자동 테스트 63개, 판례·소비자원 사례 13건 대조</dd></div>
+              <div><dt>운영</dt><dd>MCP 서버 운영 중 (2026.12.25 응답 확인)</dd></div>
+            </dl>
+            <p class="case-note">계산 결과는 참고 금액이며 법률 자문이 아닙니다.</p>
+            <p class="card-meta">Python · Streamable HTTP MCP · Docker · NEIS·국세청·LOCALDATA API</p>
+            <p class="case-link"><a href="cases/refundguard.html" aria-label="구조와 실패 사례 보기, RefundGuard KR">구조와 실패 사례 보기</a><span class="badge">비공개 저장소</span></p>
+          </div>
+        </article>
+
+        <article class="case" id="erp">
+          <figure class="case-media">
+            <img src="assets/projects/erp-demo.webp" alt="가상 거래처의 매출 전표에서 품목별 수량·단가·공급가액과 부가세, 출고 후 재고를 보여 주는 ERP 화면" loading="lazy" width="1280" height="760" />
+            <figcaption>상호·거래처·상품·금액이 모두 가짜인 합성 데이터로 촬영한 화면</figcaption>
+          </figure>
+          <div class="case-body">
+            <p class="case-role">개인 개발 · 실제 식자재 유통 사업장용으로 개발 중</p>
+            <h3>재고와 돈이 어긋나지 않게 만드는 식자재 유통 ERP · B2B 주문 웹</h3>
+            <p class="case-desc">재고는 원장(InventoryLog)으로만 바뀌고, 취소해도 지우지 않고 반대 기록을 남깁니다. 전표·재고·미수금은 한 트랜잭션으로 묶었습니다. 거래처용 B2B 주문 웹은 보안 조건이 달라 저장소와 DB를 따로 두었습니다.</p>
+            <dl class="case-results">
+              <div><dt>ERP 자동 테스트</dt><dd>1,073개 (Django 1,059 + 브라우저 E2E 14)</dd></div>
+              <div><dt>B2B 웹 자동 테스트</dt><dd>pytest 124개</dd></div>
+              <div><dt>기존 데이터 이관 리허설</dt><dd>약 21,000행, 실패 0건</dd></div>
+            </dl>
+            <p class="card-meta">Python · Django 5.2 · PostgreSQL 16 · HTMX · Docker · Playwright</p>
+            <p class="case-link"><a href="cases/erp.html" aria-label="구조와 실패 사례 보기, 식자재 유통 ERP">구조와 실패 사례 보기</a><span class="badge">비공개 저장소</span></p>
+          </div>
+        </article>
+
+        <article class="case" id="onsalpim">
+          <figure class="case-media">
+            <picture>
+              <source media="(max-width: 640px)" srcset="assets/diagrams/onsalpim-mobile.svg" width="360" height="627" />
+              <img class="diagram" src="assets/diagrams/onsalpim-card.svg" alt="온살핌 구조도. 담당자의 한국어 문장을 AI가 규칙으로 바꾸고, 코드 하네스가 검사한 뒤, 담당자가 승인하면 규칙 엔진이 oneM2M 기기 데이터를 판정한다." loading="lazy" width="520" height="424" />
+            </picture>
+          </figure>
+          <div class="case-body">
+            <p class="case-role">4인 팀 · 커밋 146건 중 111건</p>
+            <h3>한국어로 돌봄 규칙을 만들고, 사람 문제와 기기 문제를 구분하는 온살핌</h3>
+            <p class="case-desc">혼자 사는 어르신 여러 집을 살피는 담당자를 위한 IoT 플랫폼입니다. 담당자가 쓴 문장을 AI가 규칙으로 바꾸면 코드가 장치·범위·충돌을 검사하고, 담당자가 승인해야 실행됩니다. 움직임이 없는 것인지, 기기가 꺼진 것인지도 나눠 알려 줍니다.</p>
+            <dl class="case-results">
+              <div><dt>잘못된 규칙이 검사를 통과</dt><dd>0건 (7개 모델 × 206문장)</dd></div>
+              <div><dt>기기 이상 식별</dt><dd>0/7 → 7/7 (고장 주입 시험)</dd></div>
+              <div><dt>헛알림</dt><dd>3건 → 1건 (고장 주입 시험)</dd></div>
+            </dl>
+            <p class="case-note">한계: 센서가 한 값에 붙어 버린 고장은 구분하지 못해, 같은 시험에서 1건을 놓쳤습니다. 전신 프로젝트로 제2회 IoT &amp; AI Open Platform Challenge 장려상을 받았습니다.</p>
+            <p class="card-meta">Python · oneM2M(Mobius) · Gemini API · Drools · Vue 3 · Arduino</p>
+            <p class="case-link"><a href="cases/onsalpim.html">구조와 시험 조건 보기</a><span class="badge">비공개 저장소</span></p>
+          </div>
+        </article>
+
+        <article class="case" id="death-valley-map">
+          <figure class="case-media">
+            <img src="assets/work/death-valley-map.webp" alt="Death Valley Map에서 성신여대입구역 근처 카페 자리를 골라 폐업 위험 판정을 본 화면" loading="lazy" width="1280" height="720" />
+          </figure>
+          <div class="case-body">
+            <p class="case-role">디토닉 현장실습 · 1인 담당 · 기획부터 개발·테스트·문서화까지</p>
+            <h3>가게가 자주 바뀐 자리를 창업 전에 보여 주는 지도, Death Valley Map</h3>
+            <p class="case-desc">서울 인허가 기록을 건물·층·호 단위 '자리'로 묶어, 같은 자리에서 가게가 얼마나 자주 열고 닫혔는지 보여 줍니다. 판정이 맞는지 확인하려고 2019년 1월까지의 기록만으로 판정한 뒤, 이후 실제 폐업과 비교했습니다.</p>
             <dl class="case-results">
               <div><dt>가게 자리 묶기</dt><dd>이력 1,251,849건 → 자리 105,646개</dd></div>
-              <div><dt>테스트</dt><dd>Death Valley Map 180개, 문화메이커 약 770개</dd></div>
+              <div><dt>이후 24개월 폐업률</dt><dd>반복 폐업 자리 22.1% · 비교 기준 15.8%</dd></div>
+              <div><dt>자동 테스트</dt><dd>180개</dd></div>
             </dl>
-            <p class="card-meta">Python · FastAPI · DuckDB · Next.js · TypeScript · SQLite</p>
+            <p class="card-meta">Python · FastAPI · DuckDB · 카카오맵</p>
+            <p class="case-link"><a href="cases/death-valley-map.html">판정과 백테스트 보기</a><span class="badge">비공개 저장소</span></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="container">
+        <p class="eyebrow">Internship</p>
+        <h2>현장실습</h2>
+
+        <article class="case-text" id="lawdict">
+          <div>
+            <p class="case-role">CG INSIDE · 2026.01 · 4인 팀 · 모델링 파트(2인)</p>
+            <h3>국회 법안의 처리 결과를 예측하는 입법 분석 플랫폼, LawDict</h3>
+            <p class="case-desc">의원 정보 API를 18~20대 '의원 × 대수' 단위로 정규화해 PostgreSQL에 적재하고, 법안 데이터와 결합해 학습 테이블을 만들었습니다. 이어서 통과 여부부터 단계별로 좁혀 가는 계층형 CatBoost 모델을 함께 설계하고 실험했습니다.</p>
+            <p class="card-meta">Python · PostgreSQL · CatBoost</p>
+          </div>
+          <div>
+            <dl class="case-results">
+              <div><dt>팀 데이터</dt><dd>법안 53,709건 수집</dd></div>
+              <div><dt>모델링 파트 결과</dt><dd>8개 처리 결과 분류 Macro-F1 0.484</dd></div>
+              <div><dt>팀 서비스</dt><dd>GPT 분석 리포트·챗봇·유사 법안 검색</dd></div>
+            </dl>
+            <p class="case-note">Macro-F1은 테스트 법안 10,742건 기준입니다. 회사 소유 저장소라 코드와 화면은 공개하지 않습니다.</p>
           </div>
         </article>
 
-        <article class="case">
-          <div class="case-media">
-            <img src="assets/work/crowd.jpg" alt="행사 귀가 인파를 판단 지점별로 보여 주는 서울시 인파 분산 상황판" loading="lazy" width="1280" height="720" />
-          </div>
+        <h3 class="sub-title">디토닉 BX사업본부</h3>
+        <p class="sub-intro">2026년 9월부터 12월까지 지자체·공공기관에 제안할 데이터 서비스를 만들었습니다. 위의 AI 직원 팀과 Death Valley Map도 이때 만들었습니다.</p>
+
+        <article class="case compact" id="crowd">
+          <figure class="case-media">
+            <img src="assets/work/crowd.webp" alt="행사 귀가 인파를 판단 지점별로 보여 주는 서울시 인파 분산 상황판" loading="lazy" width="1280" height="720" />
+          </figure>
           <div class="case-body">
             <p class="case-role">1인 담당 · 서울시 데이터허브 특화 서비스 제안</p>
-            <h3>행사 귀가 인파를 30분 앞서 분산하는 상황판</h3>
-            <p class="case-desc">2022년 이후 인파 안전 대책 104개를 전수조사해 '기관 요청·회신 추적·기록' 단계가 비어 있다는 것을 찾았습니다. 실제 하차 인원 73,991명으로 역 출구 대기열을 1분 단위로 계산하는 모델을 만들고, 연결 전·후를 비교하는 시연 상황판과 30쪽 기획서로 제안했습니다.</p>
+            <h3>행사 귀가 인파를 30분 앞서 내다보고 분산을 요청하는 상황판</h3>
+            <p class="case-desc">2022년 10월 이후 인파 안전 대책 104개를 조사해 '기관 요청·회신 추적·기록' 단계가 비어 있다는 것을 찾았습니다. 불꽃축제 날 실제 하차 인원 73,991명을 넣어 역 출구 대기열을 1분 단위로 계산하고, 시연 상황판과 기획서로 제안했습니다.</p>
             <dl class="case-results">
-              <div><dt>분산 조치 시작</dt><dd>37분 앞당김</dd></div>
-              <div><dt>최대 밀도</dt><dd>5.6 → 2.3명/㎡</dd></div>
-              <div><dt>위험 기준 초과</dt><dd>16분 → 0분</dd></div>
+              <div><dt>분산 조치 시작</dt><dd>37분 앞당김 (모델 계산)</dd></div>
+              <div><dt>최대 밀도</dt><dd>5.6 → 2.3명/㎡ (모델 계산)</dd></div>
             </dl>
+            <p class="case-note">시뮬레이션 모델의 결과이며 실제 행사에 적용한 값이 아닙니다. 30분은 앞을 내다보는 시간, 37분은 기관 연결 전보다 조치가 빨라진 폭입니다.</p>
             <p class="card-meta">Python · 서울 열린데이터광장 API · SVG · Node.js</p>
           </div>
         </article>
 
-        <article class="case">
-          <div class="case-media">
-            <img src="assets/work/pyeongtaek.jpg" alt="평택시 25개 읍면동의 버스 수요와 공급 격차를 보여 주는 교통 진단 대시보드" loading="lazy" width="1280" height="800" />
-          </div>
+        <article class="case compact" id="pyeongtaek">
+          <figure class="case-media">
+            <img src="assets/work/pyeongtaek.webp" alt="평택시 25개 읍면동의 버스 수요와 공급 격차를 보여 주는 교통 진단 대시보드" loading="lazy" width="1280" height="800" />
+          </figure>
           <div class="case-body">
             <p class="case-role">2인 팀 · 평택시 탄소중립 도시통합 데이터허브 사업</p>
             <h3>공무원이 먼저 확인할 지역을 좁혀 주는 교통·환경 대시보드</h3>
-            <p class="case-desc">기준일과 공간 단위가 제각각인 정류소·노선·승하차, 공원·환경시설 데이터를 25개 읍면동 단위로 묶었습니다. 수요와 공급의 격차로 우선 확인 지역을 근거와 함께 보여 주는 대시보드 2종과 기획안 3건을 만들었습니다.</p>
-            <dl class="case-results">
-              <div><dt>결과</dt><dd>협의 의견을 반영한 보완본 2종</dd></div>
-              <div><dt>데이터</dt><dd>정류소 1,933개, 노선 114개, 인벤토리 60건</dd></div>
-            </dl>
+            <p class="case-desc">기준일과 공간 단위가 제각각인 정류소·노선·승하차, 공원·환경시설 데이터를 둘이 함께 25개 읍면동 단위로 묶었습니다. 팀 산출물은 수요와 공급의 격차로 먼저 볼 지역을 보여 주는 대시보드 2종과 기획안 3건이며, 협의 의견을 반영해 보완했습니다.</p>
             <p class="card-meta">Python · GeoPandas · Leaflet · 경기데이터드림 · SGIS</p>
           </div>
         </article>
 
-        <h3 class="more-title">그 밖의 현장실습 프로젝트</h3>
+        <h3 class="more-title">그 밖의 디토닉 프로젝트</h3>
         <ul class="mini-list">
+          <li class="mini" id="culture-maker">
+            <div class="mini-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#37352f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5 H20 V19.5 H4 Z M4 10.5 H20 M8 4 V8 M16 4 V8"/><path d="M12 12.8 L13 14.8 L15.2 15 L13.5 16.4 L14 18.4 L12 17.3 L10 18.4 L10.5 16.4 L8.8 15 L11 14.8 Z" stroke="#4f4dc4"/></svg>
+            </div>
+            <div>
+              <p class="mini-meta">1인 담당 · 2026.10 – 11</p>
+              <h4>문화메이커</h4>
+              <p>4개 출처의 서울 문화행사 약 1,800건을 매일 모으고, 없는 행사는 시민이 제안해 사람을 모으는 서비스. 자동 테스트 약 770개. Next.js·TypeScript·SQLite</p>
+            </div>
+          </li>
           <li class="mini">
             <img src="assets/work/catalog.jpg" alt="원본 파일을 올려 지역이 바뀐 분석 대시보드" loading="lazy" width="720" height="450" />
             <div>
@@ -165,229 +279,176 @@
       </div>
     </section>
 
-    <section id="projects" class="section">
+    <section id="more-projects" class="section">
       <div class="container">
-        <p class="eyebrow">PROJECTS</p>
+        <p class="eyebrow">More Projects</p>
         <h2>학교·개인 프로젝트</h2>
-        <p class="work-intro">수업과 공모전, 개인 작업으로 만든 프로젝트입니다. 데이터를 직접 모으고 DB를 설계하는 일부터 딥러닝 모델 학습, 웹 서비스 배포까지 다뤘습니다.</p>
 
-        <article class="case">
-          <div class="case-media">
+        <article class="case compact" id="occlusiongatenet">
+          <figure class="case-media">
             <img src="assets/projects/occlusion.jpg" alt="야간 실차 주행 중 운전자의 자세와 가려진 얼굴 랜드마크를 추정하고 위험 경고를 띄운 데모 화면" loading="lazy" width="1280" height="480" />
-          </div>
+          </figure>
           <div class="case-body">
             <p class="case-role">캡스톤 디자인 · 5인 팀 · 창의설계경진대회 우수상</p>
             <h3>얼굴이 가려지거나 어두워도 운전자 상태를 읽는 모니터링 시스템, OcclusionGateNet</h3>
-            <p class="case-desc">선글라스·마스크·손으로 얼굴이 가려지거나 야간 근적외선 영상에서도 운전자의 행동·시선·손·대화를 분류합니다. 가려진 얼굴 랜드마크를 복원하고, 부위별 가시성에 따라 얼굴과 자세 단서의 비중을 바꿔 융합합니다. 영종도 야간 실도로에서 실차 데모까지 진행했습니다.</p>
+            <p class="case-desc"><strong>담당한 일.</strong> 팀원들과 1,000프레임을 직접 라벨링하고 YOLO-Pose를 근적외선 영상에 맞게 파인튜닝했습니다(mAP50-95 0.788). 얼굴 부위별 차폐 평가셋을 만들고 외부 비교군 평가와 야간 실차 데모를 맡았습니다. 가려진 랜드마크 복원은 초기 조사와 시도 후 제안했고, 최종 구현은 팀장이 완성했습니다.</p>
             <dl class="case-results">
-              <div><dt>차폐 시 성능 하락</dt><dd>가장 민감한 시선 분류도 5.3%p 이내</dd></div>
-              <div><dt>외부 비교군 대비</dt><dd>차폐 시선 F1 최고 (DriveAct 대비 +10.8%)</dd></div>
-              <div><dt>성능 저하 지수</dt><dd>6.93% → 3.67%</dd></div>
+              <div><dt>팀 결과 · 시선 분류 F1</dt><dd>가림 없음 0.636, 얼굴 가림 0.583</dd></div>
+              <div><dt>팀 결과 · DMD-original 대비</dt><dd>+46.32%</dd></div>
+              <div><dt>팀 결과 · Drive&amp;Act 대비</dt><dd>+10.83%</dd></div>
+              <div><dt>팀 결과 · 성능 저하 지수(PDI)</dt><dd>6.93% → 3.67%</dd></div>
             </dl>
-            <p class="card-meta">PyTorch · YOLO-Pose · MediaPipe · ORFormer · HGNet</p>
-            <p class="case-link"><a href="https://github.com/yg2127/OcclusionGateNet" target="_blank" rel="noopener">GitHub 저장소</a></p>
+            <p class="case-note">두 비교는 얼굴을 가린 조건에서 시선 F1의 상대 개선율이며, 퍼센트포인트가 아닙니다(기준값 0.399, 0.526). PDI는 낮을수록 가림에 강합니다.</p>
+            <p class="card-meta">PyTorch · YOLO-Pose · MediaPipe · OpenCV</p>
+            <p class="case-link"><a href="https://github.com/yg2127/OcclusionGateNet" target="_blank" rel="noopener">팀 GitHub 저장소</a><a href="#patent">특허 출원 정보</a></p>
           </div>
         </article>
 
-        <article class="case">
-          <div class="case-media">
-            <img src="assets/projects/allercheck.jpg" alt="YOLOv8이 여러 음식 사진에서 음식 이름과 신뢰도를 인식한 검증 결과" loading="lazy" width="1280" height="549" />
-          </div>
+        <article class="case compact" id="allercheck">
+          <figure class="case-media">
+            <img src="assets/projects/allercheck.webp" alt="YOLOv8이 여러 음식 사진에서 음식 이름과 신뢰도를 인식한 검증 결과" loading="lazy" width="1280" height="549" />
+          </figure>
           <div class="case-body">
             <p class="case-role">개인 · 파이썬기반딥러닝 기말 프로젝트</p>
-            <h3>사진 한 장으로 알레르기 위험을 알려 주는 AI 웹 서비스, AllerCheck</h3>
-            <p class="case-desc">음식 사진을 YOLOv8로 인식하고, 확신이 낮으면 Gemini로 다시 판단하는 하이브리드 추론을 만들었습니다. 인식 결과를 DB의 성분·교차반응군 정보와 사용자의 알레르기에 대조해 위험 여부를 보여 주고, 오인식 신고는 재학습 데이터로 쌓이게 했습니다.</p>
+            <h3>음식 사진으로 알레르기 주의 성분을 안내하는 웹 서비스, AllerCheck</h3>
+            <p class="case-desc">음식 사진을 YOLOv8로 인식하고, 확신이 낮으면 Gemini로 다시 판단합니다. 인식한 음식의 성분·교차반응군 정보를 사용자의 알레르기와 대조해 주의할 성분을 안내하고, 오인식 신고는 재학습 데이터로 쌓이게 했습니다.</p>
             <dl class="case-results">
-              <div><dt>학습 데이터</dt><dd>음식 571종, 클래스당 300장 균등 샘플링(약 17만 장)</dd></div>
-              <div><dt>검증 성능</dt><dd>mAP50 0.721</dd></div>
-              <div><dt>배포</dt><dd>FastAPI + MySQL, Docker GPU 컨테이너</dd></div>
+              <div><dt>학습 데이터</dt><dd>음식 571종, 약 17만 장</dd></div>
+              <div><dt>음식 인식 성능</dt><dd>mAP50 0.721</dd></div>
             </dl>
+            <p class="case-note">mAP50은 음식 인식 성능이며, 알레르기 안전 여부를 판정한 정확도가 아닙니다.</p>
             <p class="card-meta">YOLOv8 · Gemini API · FastAPI · MySQL · Docker</p>
             <p class="case-link"><a href="https://github.com/cajsf/allercheck" target="_blank" rel="noopener">GitHub 저장소</a></p>
           </div>
         </article>
 
-        <h3 class="more-title">그 밖의 프로젝트</h3>
-        <ul class="mini-list">
-          <li class="mini">
-            <div class="mini-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#37352f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L19 6 V11.5 C19 16 15.8 19.3 12 21 C8.2 19.3 5 16 5 11.5 V6 Z"/><path d="M9 12 L11.2 14.2 L15.5 9.8" stroke="#4f4dc4"/></svg>
-            </div>
-            <div>
-              <p class="mini-meta">2026 비 마이 에이전트 공모전 수상 · 1인 수행</p>
-              <h4>RefundGuard KR</h4>
-              <p>학원·헬스장 중도해지 환불액 산정 Agent + Streamable HTTP MCP. LLM과 Python Decimal 결정론 엔진을 분리하고 교차 감사 21건·보안 검수 반려를 해결. 테스트 63개·사례 13건 매칭</p>
-            </div>
-          </li>
-          <li class="mini">
-            <div class="mini-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#37352f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 L12 4 L20 11"/><path d="M6.5 9.5 V19 H17.5 V9.5"/><path d="M10 14.5 C10 13.3 12 12 12 12 C12 12 14 13.3 14 14.5 A2 2 0 0 1 10 14.5 Z" stroke="#4f4dc4"/></svg>
-            </div>
-            <div>
-              <p class="mini-meta">IoT &amp; AI 챌린지 장려상 · 4인 팀 (111/146 커밋)</p>
-              <h4>온살핌 (Onsalpim)</h4>
-              <p>oneM2M 자기기술 기반 다가구 돌봄 운영 플랫폼. 7모델 206문장 하네스 누수 0건, Drools↔Python 4만 건 동치, 고장 주입 기기 이상 식별 7/7 검증</p>
-            </div>
-          </li>
-          <li class="mini">
-            <img src="assets/projects/food-allergy.jpg" alt="식품·알레르기·대체식품·교차반응군·사용자 테이블의 ERD" loading="lazy" width="720" height="569" />
-            <div>
-              <p class="mini-meta">개인 · 데이터베이스 기말 프로젝트</p>
-              <h4><a href="https://github.com/cajsf/Food_Allergy_Detect_Project" target="_blank" rel="noopener">식품 알레르기 정보 시스템</a></h4>
-              <p>제조사 제품 1,152개를 크롤링과 OCR로 모아 10개 테이블의 3NF DB로 설계. 알레르기 성분·대체식품·교차반응군 조회와 개인 맞춤 경고. AllerCheck의 기반</p>
-            </div>
-          </li>
-          <li class="mini">
-            <img src="assets/projects/spider.jpg" alt="추천 플레이리스트와 인기 사용자가 보이는 Spider Web Player 홈 화면" loading="lazy" width="720" height="327" />
-            <div>
-              <p class="mini-meta">팀 · 웹프로그래밍 프로젝트</p>
-              <h4><a href="https://github.com/cajsf/spider" target="_blank" rel="noopener">Spider Web Player</a></h4>
-              <p>스트리밍 서비스를 옮겨도 남는 플레이리스트 공유 SNS. Shazam 음원 인식과 OCR로 곡을 찾아 YouTube 영상으로 재생</p>
-            </div>
-          </li>
-          <li class="mini">
-            <div class="mini-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#37352f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="4" width="5" height="9" rx="2.5"/><path d="M6 11 Q6 15.5 12 15.5 Q18 15.5 18 11" stroke="#4f4dc4"/><path d="M12 15.5 L12 19 M9 19 L15 19"/></svg>
-            </div>
-            <div>
-              <p class="mini-meta">실시간 음성 처리</p>
-              <h4><a href="https://github.com/cajsf/live-captions" target="_blank" rel="noopener">LiveCaption</a></h4>
-              <p>스트리밍 STT로 마이크 음성을 즉시 방송 자막으로. 영상 파일은 문장 단위 동기 자막과 화자 분리, SRT 저장까지</p>
-            </div>
-          </li>
-          <li class="mini">
-            <img src="assets/projects/doorlock.jpg" alt="아두이노와 버튼, LCD, 서보모터를 연결한 도어락 회로도" loading="lazy" width="720" height="1007" />
-            <div>
-              <p class="mini-meta">임베디드</p>
-              <h4><a href="https://github.com/cajsf/smart-doorlock" target="_blank" rel="noopener">Smart Doorlock</a></h4>
-              <p>버튼 5개로 숫자 9개를 입력하는 Shift 조합, 5회 실패 시 입력 잠금. SolidWorks로 케이스를 설계해 3D 프린팅</p>
-            </div>
-          </li>
-          <li class="mini">
-            <div class="mini-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#37352f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L12 20 M8 20 L16 20"/><path d="M5 8 L19 8"/><path d="M5 8 L3 13 Q5 15 7 13 Z" stroke="#4f4dc4"/><path d="M19 8 L17 13 Q19 15 21 13 Z" stroke="#4f4dc4"/></svg>
-            </div>
-            <div>
-              <p class="mini-meta">현장실습 · 팀</p>
-              <h4>LawDict</h4>
-              <p>AI 기반 입법 분석 플랫폼. CatBoost로 법안 처리 결과를 예측하고 GPT 분석 리포트·챗봇, 유사 법안 검색 제공</p>
-            </div>
-          </li>
-          <li class="mini">
-            <div class="mini-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#37352f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 L12 4 L20 8 L20 16 L12 20 L4 16 Z"/><path d="M4 8 L12 12 L20 8 M12 12 L12 20" stroke="#4f4dc4"/></svg>
-            </div>
-            <div>
-              <p class="mini-meta">개인 · 실사업장 진행 중</p>
-              <h4>식자재 유통 ERP · B2B 웹</h4>
-              <p>재고 원장(InventoryLog) 정합성 기반 Django ERP(테스트 1,073개, 약 21,000행 이관 실패 0건) 및 DB 분리 설계 B2B 주문 웹(pytest 124개)</p>
-            </div>
-          </li>
-        </ul>
+        <details class="more">
+          <summary>이전 프로젝트 4개 더 보기</summary>
+          <ul class="mini-list">
+            <li class="mini">
+              <img src="assets/projects/food-allergy.jpg" alt="식품·알레르기·대체식품·교차반응군·사용자 테이블의 ERD" loading="lazy" width="720" height="569" />
+              <div>
+                <p class="mini-meta">개인 · 데이터베이스 기말 프로젝트 · 2025</p>
+                <h4><a href="https://github.com/cajsf/Food_Allergy_Detect_Project" target="_blank" rel="noopener">식품 알레르기 정보 시스템</a></h4>
+                <p>제조사 제품 1,152개를 크롤링과 OCR로 모아 10개 테이블의 3NF DB로 설계. 대체식품·교차반응군 조회와 개인 맞춤 경고. AllerCheck의 기반</p>
+              </div>
+            </li>
+            <li class="mini">
+              <img class="fit" src="assets/projects/spider.jpg" alt="추천 플레이리스트와 인기 사용자가 보이는 Spider Web Player 홈 화면" loading="lazy" width="720" height="327" />
+              <div>
+                <p class="mini-meta">팀 · 백엔드·DB·곡 추가 담당 · 2024</p>
+                <h4><a href="https://github.com/cajsf/spider" target="_blank" rel="noopener">Spider Web Player</a></h4>
+                <p>스트리밍 서비스를 옮겨도 남는 플레이리스트 공유 SNS. Shazam 음원 인식과 OCR로 곡을 찾아 YouTube 영상으로 재생. Flask·MongoDB</p>
+              </div>
+            </li>
+            <li class="mini">
+              <div class="mini-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#37352f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="4" width="5" height="9" rx="2.5"/><path d="M6 11 Q6 15.5 12 15.5 Q18 15.5 18 11" stroke="#4f4dc4"/><path d="M12 15.5 L12 19 M9 19 L15 19"/></svg>
+              </div>
+              <div>
+                <p class="mini-meta">개인 · 2026.07</p>
+                <h4><a href="https://github.com/cajsf/live-captions" target="_blank" rel="noopener">LiveCaption</a></h4>
+                <p>스트리밍 STT로 마이크 음성을 바로 방송 자막으로. 영상 파일은 문장 단위 동기 자막과 화자 분리, SRT 저장까지</p>
+              </div>
+            </li>
+            <li class="mini">
+              <img class="fit" src="assets/projects/doorlock.jpg" alt="아두이노와 버튼, LCD, 서보모터를 연결한 도어락 회로도" loading="lazy" width="720" height="1007" />
+              <div>
+                <p class="mini-meta">개인 · 임베디드 · 2025.02</p>
+                <h4><a href="https://github.com/cajsf/smart-doorlock" target="_blank" rel="noopener">Smart Doorlock</a></h4>
+                <p>버튼 5개로 숫자 9개를 입력하는 Shift 조합, 5회 실패 시 입력 잠금. SolidWorks로 케이스를 설계해 3D 프린팅</p>
+              </div>
+            </li>
+          </ul>
+        </details>
       </div>
     </section>
 
     <section id="skills" class="section">
       <div class="container">
-        <p class="eyebrow">SKILLS</p>
-        <h2>다뤄 본 기술</h2>
+        <p class="eyebrow">Skills</p>
+        <h2>사용 기술과 적용 프로젝트</h2>
         <dl class="skill-list">
-          <div><dt>AI·데이터</dt><dd>Python, PyTorch, YOLOv8, pandas, GeoPandas, DuckDB, R·tidyverse</dd></div>
-          <div><dt>LLM·에이전트</dt><dd>Claude·GPT·Gemini API, 멀티 에이전트 업무 설계, Streamable HTTP MCP, Claude Code</dd></div>
-          <div><dt>백엔드</dt><dd>FastAPI, Flask, Django, Node.js</dd></div>
-          <div><dt>데이터베이스</dt><dd>MySQL, PostgreSQL, SQLite, MongoDB</dd></div>
-          <div><dt>프론트엔드·시각화</dt><dd>JavaScript, TypeScript, Next.js, Vue 3, Leaflet, MapLibre GL, Three.js, Quarto</dd></div>
-          <div><dt>인프라·도구</dt><dd>Docker, Git·GitHub Pages, Playwright</dd></div>
-          <div><dt>하드웨어</dt><dd>Arduino, SolidWorks·3D 프린팅</dd></div>
+          <div><dt>LLM·에이전트</dt><dd>Claude·GPT·Gemini API, 멀티 에이전트 업무 설계, Streamable HTTP MCP, 검증 하네스<span><a href="#desk-rpg">AI 직원 팀</a> · <a href="#refundguard">RefundGuard KR</a> · <a href="#onsalpim">온살핌</a></span></dd></div>
+          <div><dt>백엔드</dt><dd>Python, Django, FastAPI, Flask<span><a href="#erp">식자재 유통 ERP</a> · <a href="#death-valley-map">Death Valley Map</a> · <a href="#allercheck">AllerCheck</a></span></dd></div>
+          <div><dt>데이터베이스</dt><dd>PostgreSQL, MySQL, SQLite, DuckDB, MongoDB<span><a href="#erp">식자재 유통 ERP</a> · <a href="#lawdict">LawDict</a> · <a href="#death-valley-map">Death Valley Map</a></span></dd></div>
+          <div><dt>데이터·모델링</dt><dd>pandas, GeoPandas, CatBoost, PyTorch, YOLOv8·YOLO-Pose<span><a href="#pyeongtaek">평택시 대시보드</a> · <a href="#lawdict">LawDict</a> · <a href="#occlusiongatenet">OcclusionGateNet</a></span></dd></div>
+          <div><dt>프론트엔드·시각화</dt><dd>JavaScript, TypeScript, Next.js, Vue 3, HTMX, Leaflet, Three.js<span><a href="#culture-maker">문화메이커</a> · <a href="#onsalpim">온살핌</a> · <a href="#erp">식자재 유통 ERP</a> · <a href="#pyeongtaek">평택시 대시보드</a></span></dd></div>
+          <div><dt>테스트·인프라</dt><dd>Docker, Playwright, pytest, Git<span><a href="#erp">식자재 유통 ERP</a> · <a href="#refundguard">RefundGuard KR</a> · <a href="#desk-rpg">AI 직원 팀</a></span></dd></div>
+          <div><dt>하드웨어</dt><dd>Arduino, SolidWorks·3D 프린팅<span><a href="#onsalpim">온살핌</a> · Smart Doorlock</span></dd></div>
         </dl>
       </div>
     </section>
 
     <section id="awards" class="section section-wash">
       <div class="container">
-        <p class="eyebrow">RECOGNITION</p>
-        <h2>수상 · 수료 · 자격</h2>
+        <p class="eyebrow">Recognition</p>
+        <h2>수상 · 특허 출원 · 자격</h2>
         <div class="cert-grid">
           <figure class="cert">
-            <a href="assets/certs/kakao-bemyagent-award.jpg" target="_blank" rel="noopener">
-              <img src="assets/certs/kakao-bemyagent-award.jpg" alt="2026 비 마이 에이전트 공모전 상장" loading="lazy" />
+            <a href="assets/certs/kakao-bemyagent-award.webp" target="_blank" rel="noopener">
+              <img src="assets/certs/kakao-bemyagent-award.webp" alt="2026 비 마이 에이전트 공모전 상장, 팀 해루" loading="lazy" width="1000" height="1474" />
             </a>
             <figcaption>
               <strong>2026 비 마이 에이전트 공모전 수상</strong>
-              <span>과기정통부·NIA 주최, (주)카카오 주관 · 2026.12 · 20팀 동등 수상 · 팀 해루 · <a href="#projects">RefundGuard KR</a></span>
+              <span>과기정통부·NIA 주최, (주)카카오 주관 · 2026.12 · 20팀 동등 수상 · 팀 해루 · <a href="#refundguard">RefundGuard KR</a></span>
+              <span>상장 속 팀원 이름은 가렸습니다.</span>
             </figcaption>
           </figure>
           <figure class="cert">
-            <a href="assets/certs/iot-ai-challenge.jpg" target="_blank" rel="noopener">
-              <img src="assets/certs/iot-ai-challenge.jpg" alt="제2회 IoT &amp; AI Open Platform Challenge 장려상" loading="lazy" />
+            <a href="assets/certs/iot-ai-challenge.webp" target="_blank" rel="noopener">
+              <img src="assets/certs/iot-ai-challenge.webp" alt="제2회 IoT &amp; AI Open Platform Challenge 장려상 시상 현판" loading="lazy" width="1200" height="537" />
             </a>
             <figcaption>
               <strong>제2회 IoT &amp; AI Open Platform Challenge 장려상</strong>
-              <span>사물인터넷 혁신융합대학사업단 · 2026.08 · 팀 병아리 · <a href="#projects">온살핌</a></span>
+              <span>사물인터넷 혁신융합대학사업단 · 2026.08 · 팀 병아리 · <a href="#onsalpim">온살핌</a>의 전신</span>
+              <span>시상 현판 사진</span>
             </figcaption>
           </figure>
           <figure class="cert">
-            <a href="assets/certs/creative-design-award.png" target="_blank" rel="noopener">
-              <img src="assets/certs/creative-design-award.png" alt="세종대학교 제21회 창의설계경진대회 우수상 상장" loading="lazy" />
+            <a href="assets/certs/creative-design-award.webp" target="_blank" rel="noopener">
+              <img src="assets/certs/creative-design-award.webp" alt="세종대학교 제21회 창의설계경진대회 우수상 상장, 팀 스꾸삐" loading="lazy" width="1000" height="1330" />
             </a>
             <figcaption>
               <strong>제21회 창의설계경진대회 우수상</strong>
-              <span>세종대학교 소프트웨어중심대학사업단 · 2026.06 · 팀 스꾸삐 · <a href="#projects">OcclusionGateNet</a></span>
+              <span>세종대학교 소프트웨어중심대학사업단 · 2026.06 · 팀 스꾸삐 · <a href="#occlusiongatenet">OcclusionGateNet</a></span>
             </figcaption>
           </figure>
-          <figure class="cert">
-            <a href="assets/certs/software-carpentry.png" target="_blank" rel="noopener">
-              <img src="assets/certs/software-carpentry.png" alt="Software Carpentry Certificate of Achievement" loading="lazy" />
-            </a>
-            <figcaption>
-              <strong>Software Carpentry Certificate</strong>
-              <span>The Carpentries · 2026.06</span>
-            </figcaption>
-          </figure>
+        </div>
+        <div class="license-block" id="patent">
+          <h3>특허 출원</h3>
+          <p><strong>근적외선 영상 기반 운전자 상태 모니터링</strong> · 출원번호 10-2026-0184812 · 2026.09.28 · 공동발명자</p>
         </div>
         <div class="license-block">
           <h3>국가기술자격</h3>
           <ul class="license-list">
-            <li><strong>정보처리기사</strong><span>2026.12</span></li>
+            <li class="key"><strong>정보처리기사</strong><span>2026.12</span></li>
             <li><strong>3D프린터운용기능사</strong><span>2020.09</span></li>
             <li><strong>정보기기운용기능사</strong><span>2020.08</span></li>
             <li><strong>프로그래밍기능사</strong><span>2019.12</span></li>
             <li><strong>컴퓨터활용능력 2급</strong><span>2019.02</span></li>
           </ul>
         </div>
+        <div class="license-block">
+          <h3>교육 수료</h3>
+          <p><a href="assets/certs/software-carpentry.webp" target="_blank" rel="noopener">Software Carpentry Certificate</a> · The Carpentries · 2026.06</p>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" id="contact">
     <div class="container footer-inner">
-      <span class="wordmark">Minseong Kang</span>
-      <nav class="footer-links">
+      <p class="eyebrow">Contact</p>
+      <h2>편하게 연락해 주세요</h2>
+      <a class="footer-mail" href="mailto:kangminseong5969@gmail.com">kangminseong5969@gmail.com</a>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
         <a href="https://github.com/cajsf" target="_blank" rel="noopener">GitHub</a>
-        <a href="#projects">Projects</a>
+        <a href="#projects">대표 프로젝트</a>
+        <a href="#main">맨 위로</a>
       </nav>
       <p class="footer-meta">© 2026 Minseong Kang</p>
     </div>
   </footer>
-
-  <script>
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const sections = document.querySelectorAll(".section");
-    sections.forEach((el) => {
-      el.style.opacity = 0;
-      if (!reduced) el.style.transform = "translateY(16px)";
-    });
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.style.transition = "opacity 280ms ease-out, transform 280ms ease-out";
-          e.target.style.opacity = 1;
-          e.target.style.transform = "none";
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    sections.forEach((el) => io.observe(el));
-  </script>
 </body>
 </html>

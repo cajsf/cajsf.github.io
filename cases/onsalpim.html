@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>온살핌 | 강민성 포트폴리오</title>
+  <meta name="description" content="한국어 문장을 돌봄 규칙으로 바꾸는 AI와 이를 검사하는 하네스, 고장 주입 시험의 결과와 한계" />
+  <link rel="canonical" href="https://cajsf.github.io/cases/onsalpim.html" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="강민성 포트폴리오" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://cajsf.github.io/cases/onsalpim.html" />
+  <meta property="og:title" content="온살핌 | 강민성 포트폴리오" />
+  <meta property="og:description" content="한국어 문장을 돌봄 규칙으로 바꾸는 AI와 이를 검사하는 하네스, 고장 주입 시험의 결과와 한계" />
+  <meta property="og:image" content="https://cajsf.github.io/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="../index.html">Minseong Kang</a>
+      <nav class="topnav" aria-label="주요 메뉴">
+        <a href="../index.html#projects">프로젝트</a>
+        <a href="../index.html#work">현장실습</a>
+        <a href="../index.html#skills">기술</a>
+        <a href="../index.html#awards">수상·자격</a>
+        <a href="#contact">연락</a>
+      </nav>
+      <a class="cta" href="https://github.com/cajsf" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main" class="doc" tabindex="-1">
+    <article class="container">
+      <a class="back" href="../index.html#onsalpim">← 대표 프로젝트로</a>
+      <h1>한국어로 돌봄 규칙을 만들고, 사람 문제와 기기 문제를 구분하는 온살핌</h1>
+      <p class="lead">혼자 사는 어르신 여러 집을 한 담당자가 살피는 상황을 위한 IoT 돌봄 플랫폼입니다.</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd>2026.07 – 12</dd></div>
+        <div><dt>역할</dt><dd>4인 팀 병아리 · 커밋 146건 중 111건</dd></div>
+        <div><dt>수상</dt><dd>전신 프로젝트로 제2회 IoT &amp; AI Open Platform Challenge 장려상 (2026.08)</dd></div>
+        <div><dt>기술</dt><dd>Python, oneM2M(Mobius), Gemini API, Drools, Vue 3, Expo, Arduino</dd></div>
+      </dl>
+
+      <section>
+        <h2>문제</h2>
+        <p>움직임이 없다는 신호만으로는 어르신이 쓰러진 것인지, 센서 전원이 나간 것인지 알 수 없습니다. 집마다 필요한 알림 기준도 다른데, 담당자가 매번 개발자에게 규칙을 고쳐 달라고 할 수도 없습니다.</p>
+      </section>
+
+      <section>
+        <h2>구조</h2>
+        <figure>
+          <picture>
+            <source media="(max-width: 900px)" srcset="../assets/diagrams/onsalpim-mobile.svg" width="360" height="627" />
+            <img class="diagram" src="../assets/diagrams/onsalpim.svg" alt="온살핌 구조도. 담당자의 한국어 문장을 AI가 규칙으로 바꾸고, 코드 하네스가 검사한 뒤, 담당자가 승인하면 규칙 엔진이 oneM2M 기기 데이터를 판정한다." width="1018" height="176" />
+          </picture>
+          <figcaption>보라색은 AI, 흰색은 코드, 살구색은 사람, 회색은 데이터가 맡는 부분입니다.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>설계에서 고른 것</h2>
+        <ul>
+          <li><strong>AI의 답을 바로 실행하지 않는다.</strong> AI가 만든 규칙은 장치·범위·충돌 검사를 지나 담당자가 승인해야 실행됩니다.</li>
+          <li><strong>기기 상태를 먼저 본다.</strong> 통신이 끊겼거나 배터리가 부족하면 ‘긴급’보다 ‘장치 점검’을 먼저 알립니다.</li>
+          <li><strong>기기가 스스로 자기를 설명한다.</strong> 기기 정보에 종류·집·값·보고 주기를 적어 두어, 집이나 장치를 추가해도 코드를 고치지 않습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>검증</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">시험</th><th scope="col">결과</th><th scope="col">조건</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">잘못된 규칙이 검사를 통과</th><td class="num">0건</td><td>7개 AI 모델 × 같은 206문장. Gemini의 답을 검사 없이 실행했다면 50건</td></tr>
+            <tr><th scope="row">기기 이상 식별</th><td class="num">0/7 → 7/7</td><td>전원·통신·배터리 고장을 넣은 7개 상황</td></tr>
+            <tr><th scope="row">헛알림</th><td class="num">3건 → 1건</td><td>고장을 넣은 11개 상황 전체</td></tr>
+            <tr><th scope="row">놓친 위험</th><td class="num">1건 → 1건</td><td>센서 고착. 개선되지 않음</td></tr>
+            <tr><th scope="row">두 규칙 엔진의 판정 비교</th><td class="num">다른 결과 0건</td><td>기본 규칙과 시간 패턴 시험에 무작위 입력 2만 건씩, 모두 4만 건을 Drools와 Python에 넣어 비교</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section>
+        <h2>시험을 읽는 법</h2>
+        <p>‘전’은 다른 제품이 아니라, 온살핌에서 기기 상태를 먼저 보는 단계만 뺀 것입니다. 이 단계의 효과를 보려고 같은 코드로 비교했습니다.</p>
+        <p>기기 두절이 8시간을 넘으면 ‘장치 점검’에 안부 확인 요청을 붙입니다. 그 사이 쓰러졌을 가능성을 지울 수 없기 때문입니다. 이런 요청 2건까지 헛알림으로 세면 온살핌도 3건입니다.</p>
+      </section>
+
+      <section>
+        <h2>실패하고 고친 것</h2>
+        <ol class="steps">
+          <li><strong>발생</strong><span>AI가 만든 규칙을 그대로 실행한다고 가정하자, 206문장 가운데 50건에서 잘못된 규칙이 실행되는 것으로 나왔습니다(Gemini 기준).</span></li>
+          <li><strong>원인</strong><span>없는 집이나 장치, 범위를 벗어난 값, 뜻이 애매한 문장에도 AI가 규칙을 만들어 냈습니다.</span></li>
+          <li><strong>수정</strong><span>실제 장치 목록과의 대조, 값의 범위, 기존 규칙과의 충돌을 코드로 검사하고, 애매하면 되묻게 했습니다.</span></li>
+          <li><strong>다시 확인</strong><span>같은 206문장에서 잘못된 규칙이 담당자 승인 단계까지 간 경우는 0건이었습니다.</span></li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>남은 한계</h2>
+        <ul>
+          <li>센서가 한 값에 붙어 버리면 신호만으로는 구분할 수 없습니다. 문 열림이나 전력 사용량처럼 원리가 다른 센서를 더해야 합니다.</li>
+          <li>하네스가 틀린 규칙을 막은 것이지 AI가 모든 문장을 알아들은 것은 아닙니다. 기대한 결과와 일치한 비율은 모델에 따라 88~100%였습니다.</li>
+          <li>실제 돌봄 현장이 아니라 시험 환경에서 확인한 결과입니다.</li>
+        </ul>
+      </section>
+
+      <nav class="pager" aria-label="다른 프로젝트">
+        <a href="erp.html">← 식자재 유통 ERP</a>
+        <a href="death-valley-map.html">Death Valley Map →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <a class="footer-mail" href="mailto:kangminseong5969@gmail.com">kangminseong5969@gmail.com</a>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="https://github.com/cajsf" target="_blank" rel="noopener">GitHub</a>
+        <a href="../index.html">포트폴리오 첫 화면</a>
+      </nav>
+      <p class="footer-meta">© 2026 Minseong Kang</p>
+    </div>
+  </footer>
+</body>
+</html>

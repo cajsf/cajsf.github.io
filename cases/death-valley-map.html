@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Death Valley Map | 강민성 포트폴리오</title>
+  <meta name="description" content="서울 인허가 기록 125만 건을 가게 자리로 묶고 과거 시점 백테스트로 판정을 확인한 과정" />
+  <link rel="canonical" href="https://cajsf.github.io/cases/death-valley-map.html" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="강민성 포트폴리오" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://cajsf.github.io/cases/death-valley-map.html" />
+  <meta property="og:title" content="Death Valley Map | 강민성 포트폴리오" />
+  <meta property="og:description" content="서울 인허가 기록 125만 건을 가게 자리로 묶고 과거 시점 백테스트로 판정을 확인한 과정" />
+  <meta property="og:image" content="https://cajsf.github.io/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="../index.html">Minseong Kang</a>
+      <nav class="topnav" aria-label="주요 메뉴">
+        <a href="../index.html#projects">프로젝트</a>
+        <a href="../index.html#work">현장실습</a>
+        <a href="../index.html#skills">기술</a>
+        <a href="../index.html#awards">수상·자격</a>
+        <a href="#contact">연락</a>
+      </nav>
+      <a class="cta" href="https://github.com/cajsf" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main" class="doc" tabindex="-1">
+    <article class="container">
+      <a class="back" href="../index.html#death-valley-map">← 대표 프로젝트로</a>
+      <h1>가게가 자주 바뀐 자리를 창업 전에 보여 주는 지도, Death Valley Map</h1>
+      <p class="lead">상권 분석은 많지만 ‘바로 이 자리’에서 가게가 얼마나 자주 바뀌었는지는 알기 어렵습니다. 서울 인허가 기록을 자리 단위로 묶어 보여 줍니다.</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd>2026.10 – 11 · 디토닉 현장실습</dd></div>
+        <div><dt>역할</dt><dd>1인 담당 · 기획, 데이터 수집, 백엔드, 프론트엔드, 테스트, 문서</dd></div>
+        <div><dt>데이터</dt><dd>서울 인허가 이력 1,251,849건, 상가 정보 연말 스냅샷 12개, 부동산 임대료·공실률</dd></div>
+        <div><dt>기술</dt><dd>Python, FastAPI, DuckDB, 카카오맵</dd></div>
+      </dl>
+
+      <section>
+        <h2>문제</h2>
+        <p>인허가 기록에는 가게 하나하나의 개업과 폐업이 남지만, 같은 자리에 있던 가게끼리 이어져 있지는 않습니다. 주소 표기도 제각각이라 건물·층·호를 나눠 맞춰야 합니다.</p>
+      </section>
+
+      <section>
+        <h2>구조</h2>
+        <figure>
+          <picture>
+            <source media="(max-width: 900px)" srcset="../assets/diagrams/death-valley-map-mobile.svg" width="360" height="606" />
+            <img class="diagram" src="../assets/diagrams/death-valley-map.svg" alt="Death Valley Map 구조도. 인허가 이력의 주소를 정규화해 가게 자리로 묶고, 개폐업 반복도로 위험을 판정한 뒤, 2019년 시점 백테스트로 확인해 시민 화면에 보여 준다." width="1018" height="176" />
+          </picture>
+          <figcaption>보라색은 AI, 흰색은 코드, 살구색은 사람, 회색은 데이터가 맡는 부분입니다.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>설계에서 고른 것</h2>
+        <ul>
+          <li><strong>동네가 아니라 자리를 센다.</strong> 1,251,849건의 이력을 건물·층·호 단위 자리 105,646개로 묶었습니다.</li>
+          <li><strong>판정이 맞는지 과거로 확인한다.</strong> 2019년 1월까지의 기록만으로 판정한 뒤, 그 자리에 이후 들어온 가게가 24개월 안에 문을 닫았는지 비교했습니다.</li>
+          <li><strong>판정 옆에 근거를 둔다.</strong> 검증 수치와 데이터의 한계를 판정 카드에 함께 보여 줍니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>화면</h2>
+        <figure>
+          <img src="../assets/work/death-valley-map.webp" alt="성신여대입구역 근처 카페 자리를 골라 폐업 위험 판정을 본 화면" loading="lazy" width="1280" height="720" />
+          <figcaption>자리 하나를 골라 폐업 반복 판정과 근거를 본 화면</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>검증</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">2019년 1월 판정</th><th scope="col">이후 24개월 폐업률</th><th scope="col">의미</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">반복 폐업 자리</th><td class="num">22.1%</td><td>비교 기준보다 높음</td></tr>
+            <tr><th scope="row">비교 기준</th><td class="num">15.8%</td><td>–</td></tr>
+            <tr><th scope="row">장기 영업 자리</th><td class="num">13.6%</td><td>비교 기준보다 낮음</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section>
+        <h2>좋아 보인 숫자를 버린 이유</h2>
+        <ol class="steps">
+          <li><strong>발생</strong><span>상권 활력 점수의 가중치를 바꾸니 평균 순위상관이 0.347에서 0.411로 올랐습니다.</span></li>
+          <li><strong>확인</strong><span>결과를 보기 전에 정한 채택 조건은 평균 개선뿐 아니라 개별 지표가 0.02 넘게 나빠지지 않는 것이었습니다. 이 후보는 폐업률과의 상관을 떨어뜨렸습니다.</span></li>
+          <li><strong>결정</strong><span>평균이 좋아졌어도 쓰지 않았습니다. 창업 위험을 알려 주는 서비스에서 폐업과 멀어지는 점수는 맞지 않다고 판단했습니다.</span></li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>남은 한계</h2>
+        <ul>
+          <li>인허가 기록이 남는 업종만 볼 수 있습니다.</li>
+          <li>폐업률 차이는 함께 나타난 경향이며, 자리 때문에 폐업했다는 뜻은 아닙니다.</li>
+          <li>현장실습 산출물이라 저장소는 공개하지 않습니다. 시제품 단계의 결과입니다.</li>
+        </ul>
+      </section>
+
+      <nav class="pager" aria-label="다른 프로젝트">
+        <a href="onsalpim.html">← 온살핌</a>
+        <a href="desk-rpg.html">AI 직원 팀 →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <a class="footer-mail" href="mailto:kangminseong5969@gmail.com">kangminseong5969@gmail.com</a>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="https://github.com/cajsf" target="_blank" rel="noopener">GitHub</a>
+        <a href="../index.html">포트폴리오 첫 화면</a>
+      </nav>
+      <p class="footer-meta">© 2026 Minseong Kang</p>
+    </div>
+  </footer>
+</body>
+</html>

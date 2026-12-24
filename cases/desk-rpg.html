@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 직원 팀 | 강민성 포트폴리오</title>
+  <meta name="description" content="공공데이터 업무를 AI 직원 12명에게 나눠 맡긴 구조와, 비교 시험에서 지고 나서 고친 과정" />
+  <link rel="canonical" href="https://cajsf.github.io/cases/desk-rpg.html" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="강민성 포트폴리오" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://cajsf.github.io/cases/desk-rpg.html" />
+  <meta property="og:title" content="AI 직원 팀 | 강민성 포트폴리오" />
+  <meta property="og:description" content="공공데이터 업무를 AI 직원 12명에게 나눠 맡긴 구조와, 비교 시험에서 지고 나서 고친 과정" />
+  <meta property="og:image" content="https://cajsf.github.io/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="../index.html">Minseong Kang</a>
+      <nav class="topnav" aria-label="주요 메뉴">
+        <a href="../index.html#projects">프로젝트</a>
+        <a href="../index.html#work">현장실습</a>
+        <a href="../index.html#skills">기술</a>
+        <a href="../index.html#awards">수상·자격</a>
+        <a href="#contact">연락</a>
+      </nav>
+      <a class="cta" href="https://github.com/cajsf" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main" class="doc" tabindex="-1">
+    <article class="container">
+      <a class="back" href="../index.html#desk-rpg">← 대표 프로젝트로</a>
+      <h1>말로 일을 시키면 AI 직원 팀이 나눠서 해 오는 가상 사무실</h1>
+      <p class="lead">공공데이터 수집, 정제, 대시보드, 기획서처럼 반복되는 일을 AI 직원 12명(4팀)에게 나눠 맡겼습니다. 사람은 목표를 말하고 마지막 결과를 확인합니다.</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd>2026.09 – 12 · 디토닉 현장실습</dd></div>
+        <div><dt>역할</dt><dd>기획·설계·구현·운영 · 커밋 237건 중 208건. 초기에는 팀 작업이었고 10월 셋째 주부터 단독으로 개발</dd></div>
+        <div><dt>규모</dt><dd>Python 약 2만 8천 줄, 테스트 파일 82개</dd></div>
+        <div><dt>기술</dt><dd>Hermes Agent, Claude, GPT, Python, Next.js, Docker Compose, SQLite</dd></div>
+      </dl>
+
+      <section>
+        <h2>문제</h2>
+        <p>AI 하나에 긴 업무를 통째로 맡기면 뒤로 갈수록 앞의 맥락을 놓쳐 품질이 떨어졌습니다. 그래서 단계마다 사람이 승인하게 했더니, 분석 한 번에 여섯 번씩 확인해야 했고 나중에는 내용을 보지 않고 누르게 됐습니다.</p>
+      </section>
+
+      <section>
+        <h2>구조</h2>
+        <figure>
+          <picture>
+            <source media="(max-width: 900px)" srcset="../assets/diagrams/desk-rpg-mobile.svg" width="360" height="627" />
+            <img class="diagram" src="../assets/diagrams/desk-rpg.svg" alt="AI 직원 팀 구조도. 사람이 목표를 지시하면 팀장 AI가 카드로 나누고, 담당 AI가 일하고, 코드가 완료 조건을 검사하고, 다른 회사 모델을 쓰는 감사팀 AI가 대조한 뒤 사람이 최종 확인한다." width="1018" height="176" />
+          </picture>
+          <figcaption>보라색은 AI, 흰색은 코드, 살구색은 사람, 회색은 데이터가 맡는 부분입니다.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>설계에서 고른 것</h2>
+        <ul>
+          <li><strong>규칙은 코드로 막는다.</strong> 완료 조건, 재수집 횟수(3회), 판정 필수 같은 규칙은 프롬프트에만 적으면 지켜지지 않을 때가 있어, 일이 끝날 때마다 코드(플러그인 훅)가 자동으로 검사합니다.</li>
+          <li><strong>감사는 다른 회사 모델이 한다.</strong> 같은 모델끼리 검토하면 같은 실수를 놓치기 쉽다고 보고, 작업 모델과 감사 모델의 회사를 나눴습니다. 반려할 때는 번호, 근거, 고칠 방법을 함께 적게 했습니다.</li>
+          <li><strong>실행마다 보드와 폴더를 나눈다.</strong> 앞선 실행의 수치나 결정이 다음 실행에 섞이지 않게 했습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>결과와 측정 조건</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">항목</th><th scope="col">전 → 후</th><th scope="col">조건</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">사람 승인</th><td class="num">6회 → 1회</td><td>분석 한 건 기준</td></tr>
+            <tr><th scope="row">기획서 작성 시간</th><td class="num">5시간 40분 → 1시간 35분</td><td>프로젝트 기록 기준. 같은 주제로 개선 전후 비교, 반복 실험의 평균 아님</td></tr>
+            <tr><th scope="row">수집 1회 모델 비용</th><td class="num">$0.43 → $0.03</td><td>프로젝트 기록 기준. 반복 실험의 평균 아님</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section>
+        <h2>실패하고 고친 것</h2>
+        <ol class="steps">
+          <li><strong>발생</strong><span>2026년 12월 비교 시험에서 같은 주제의 기획서를 AI 직원 팀은 5시간 40분, 범용 AI 도구는 약 40분 만에 냈습니다.</span></li>
+          <li><strong>원인</strong><span>카드별 소요 시간을 따라가 보니 지나친 검사 관문, 작업에 비해 약한 모델, 고정된 작업 순서가 병목이었습니다.</span></li>
+          <li><strong>수정</strong><span>관문 일부를 차단 대신 경고로 바꾸고, 반려는 1회로 줄였습니다. 정해진 순서 대신 팀장 AI가 상황을 보고 일을 배정하게 했습니다.</span></li>
+          <li><strong>다시 확인</strong><span>같은 주제에서 1시간 35분으로 줄었습니다. 범용 도구보다 여전히 느립니다.</span></li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>남은 한계</h2>
+        <ul>
+          <li>상세 기획서(PRD)부터 시스템 설계까지 전부 자동으로 만드는 목표는 이루지 못했습니다.</li>
+          <li>개선 전후 비교는 한 주제에서 했으므로, 다른 주제에서도 같은 폭으로 줄어든다고 말할 수 없습니다.</li>
+          <li>회사 업무 자료가 들어 있어 저장소는 공개하지 않습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>화면</h2>
+        <figure>
+          <img src="../assets/work/ai-agent.webp" alt="AI 직원 12명이 팀별 자리에서 일하는 3D 가상 사무실과 팀 현황·대화방 화면" loading="lazy" width="1280" height="720" />
+          <figcaption>3D 사무실은 공개된 DeskRPG(Dante Labs, Sustainable Use License)를 고쳐 AI 팀과 연결한 것입니다. 직접 만든 부분은 AI 팀의 역할·규칙·도구와 업무 연결입니다.</figcaption>
+        </figure>
+      </section>
+
+      <nav class="pager" aria-label="다른 프로젝트">
+        <a href="death-valley-map.html">← Death Valley Map</a>
+        <a href="refundguard.html">RefundGuard KR →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <a class="footer-mail" href="mailto:kangminseong5969@gmail.com">kangminseong5969@gmail.com</a>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="https://github.com/cajsf" target="_blank" rel="noopener">GitHub</a>
+        <a href="../index.html">포트폴리오 첫 화면</a>
+      </nav>
+      <p class="footer-meta">© 2026 Minseong Kang</p>
+    </div>
+  </footer>
+</body>
+</html>

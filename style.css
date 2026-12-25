@@ -224,22 +224,17 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--indigo); outli
 .case.compact:nth-of-type(even) .case-media { order: 0; }
 .case.compact h3 { font-size: 1.15rem; }
 
-/* LawDict */
-.case-text {
-  background: var(--surface-warm);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 32px 36px;
-  margin-bottom: 64px;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 16px 44px;
-}
 .case-desc strong { color: var(--text); font-weight: 600; }
-.case-text h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.4; margin-bottom: 0.8rem; }
-.case-text .case-results { margin-top: 0; }
-.sub-title { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.6rem; }
-.sub-intro { color: var(--muted); font-size: 0.95rem; max-width: 62ch; margin-bottom: 2.25rem; }
+
+/* Internship companies */
+.org { margin-bottom: 2.5rem; }
+.org h3 { font-size: 1.4rem; font-weight: 600; line-height: 1.4; }
+.org-meta { font-size: 0.875rem; font-weight: 600; color: var(--indigo); margin-bottom: 0.75rem; }
+.org p:not(.org-meta):not(.case-note) { font-size: 0.95rem; color: var(--muted); max-width: 68ch; }
+.org .case-note { max-width: 76ch; }
+.org-next { margin: 3.5rem 0 0; padding-top: 2rem; border-top: 1px solid var(--border); }
+.org-next h3 { font-size: 1.05rem; }
+.org-next h4 { font-size: 0.98rem; font-weight: 600; margin-bottom: 0.3rem; }
 
 /* Folded projects */
 .more { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -391,7 +386,6 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--indigo); outli
   .doc figure .diagram { max-width: 460px; margin: 0 auto; }
   .case, .case.compact { grid-template-columns: 1fr; gap: 24px; margin-bottom: 64px; }
   .case:nth-of-type(even) .case-media { order: 0; }
-  .case-text { grid-template-columns: 1fr; padding: 28px 24px; }
   .mini-list, .cert-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {

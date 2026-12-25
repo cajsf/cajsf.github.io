@@ -174,25 +174,11 @@
         <p class="eyebrow">Internship</p>
         <h2>현장실습</h2>
 
-        <article class="case-text" id="lawdict">
-          <div>
-            <p class="case-role">CG INSIDE · 2026.01 · 4인 팀 · 모델링 파트(2인)</p>
-            <h3>국회 법안의 처리 결과를 예측하는 입법 분석 플랫폼, LawDict</h3>
-            <p class="case-desc">의원 정보 API를 18~20대 '의원 × 대수' 단위로 정규화해 PostgreSQL에 적재하고, 법안 데이터와 결합해 학습 테이블을 만들었습니다. 이어서 통과 여부부터 단계별로 좁혀 가는 계층형 CatBoost 모델을 함께 설계하고 실험했습니다.</p>
-            <p class="card-meta">Python · PostgreSQL · CatBoost</p>
-          </div>
-          <div>
-            <dl class="case-results">
-              <div><dt>팀 데이터</dt><dd>법안 53,709건 수집</dd></div>
-              <div><dt>모델링 파트 결과</dt><dd>8개 처리 결과 분류 Macro-F1 0.484</dd></div>
-              <div><dt>팀 서비스</dt><dd>GPT 분석 리포트·챗봇·유사 법안 검색</dd></div>
-            </dl>
-            <p class="case-note">Macro-F1은 테스트 법안 10,742건 기준입니다. 회사 소유 저장소라 코드와 화면은 공개하지 않습니다.</p>
-          </div>
-        </article>
-
-        <h3 class="sub-title">디토닉 BX사업본부</h3>
-        <p class="sub-intro">2026년 9월부터 12월까지 지자체·공공기관에 제안할 데이터 서비스를 만들었습니다. 위의 AI 직원 팀과 Death Valley Map도 이때 만들었습니다.</p>
+        <div class="org" id="dtonic">
+          <h3>디토닉 BX사업본부</h3>
+          <p class="org-meta">2026.09 – 12 · 프로젝트 10개</p>
+          <p>지자체·공공기관에 제안할 데이터 서비스를 만들고, 반복 업무를 AI 에이전트에게 맡기는 구조를 설계했습니다. 대표 프로젝트에 있는 <a href="#desk-rpg">AI 직원 팀</a>과 <a href="#death-valley-map">Death Valley Map</a>도 디토닉에서 만들었습니다.</p>
+        </div>
 
         <article class="case compact" id="crowd">
           <figure class="case-media">
@@ -276,6 +262,14 @@
             </div>
           </li>
         </ul>
+
+        <div class="org org-next" id="lawdict">
+          <h3>CG INSIDE</h3>
+          <p class="org-meta">2026.01 · 4인 팀 · 모델링 파트(2인)</p>
+          <h4>국회 법안의 처리 결과를 예측하는 입법 분석 플랫폼, LawDict</h4>
+          <p>의원 정보를 18~20대 '의원 × 대수' 단위로 정규화해 PostgreSQL에 적재하고, 법안 데이터와 결합해 학습 테이블을 만들었습니다. 이어서 계층형 CatBoost 모델을 함께 설계하고 실험해 8개 처리 결과 분류에서 Macro-F1 0.484를 얻었습니다(테스트 법안 10,742건).</p>
+          <p class="case-note">법안 53,709건 수집과 GPT 분석 리포트·챗봇·유사 법안 검색은 팀 결과입니다. 회사 소유 저장소라 코드와 화면은 공개하지 않습니다.</p>
+        </div>
       </div>
     </section>
 

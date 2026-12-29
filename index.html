@@ -103,7 +103,7 @@
               <div><dt>운영</dt><dd>MCP 서버 운영 중 (2026.12.25 응답 확인)</dd></div>
             </dl>
             <p class="case-note">계산 결과는 참고 금액이며 법률 자문이 아닙니다.</p>
-            <p class="card-meta">Python · Streamable HTTP MCP · Docker · NEIS·국세청·LOCALDATA API</p>
+            <p class="card-meta">Python · FastAPI · Pydantic · Streamable HTTP MCP · Docker · NEIS·국세청·LOCALDATA API</p>
             <p class="case-link"><a href="cases/refundguard.html" aria-label="구조와 실패 사례 보기, RefundGuard KR">구조와 실패 사례 보기</a><span class="badge">비공개 저장소</span></p>
           </div>
         </article>
@@ -116,7 +116,7 @@
           <div class="case-body">
             <p class="case-role">개인 개발 · 실제 식자재 유통 사업장용으로 개발 중</p>
             <h3>재고와 돈이 어긋나지 않게 만드는 식자재 유통 ERP · B2B 주문 웹</h3>
-            <p class="case-desc">재고는 원장(InventoryLog)으로만 바뀌고, 취소해도 지우지 않고 반대 기록을 남깁니다. 전표·재고·미수금은 한 트랜잭션으로 묶었습니다. 거래처용 B2B 주문 웹은 보안 조건이 달라 저장소와 DB를 따로 두었습니다.</p>
+            <p class="case-desc">재고는 원장(InventoryLog)으로만 바뀌고, 취소해도 지우지 않고 반대 기록을 남깁니다. 전표·재고·미수금은 한 트랜잭션으로 묶고, 4단계 권한·단위 환산 스냅샷·교차 회사 격리 테스트 61건을 갖췄습니다. 전표 입력은 검색형으로 바꿔 응답 크기를 797KB에서 10KB로, 시간을 1.8초에서 22ms로 줄였습니다(개발 환경).</p>
             <dl class="case-results">
               <div><dt>ERP 자동 테스트</dt><dd>1,073개 (Django 1,059 + 브라우저 E2E 14)</dd></div>
               <div><dt>B2B 웹 자동 테스트</dt><dd>pytest 124개</dd></div>
@@ -143,8 +143,8 @@
               <div><dt>기기 이상 식별</dt><dd>0/7 → 7/7 (고장 주입 시험)</dd></div>
               <div><dt>헛알림</dt><dd>3건 → 1건 (고장 주입 시험)</dd></div>
             </dl>
-            <p class="case-note">한계: 센서가 한 값에 붙어 버린 고장은 구분하지 못해, 같은 시험에서 1건을 놓쳤습니다. 전신 프로젝트로 제2회 IoT &amp; AI Open Platform Challenge 장려상을 받았습니다.</p>
-            <p class="card-meta">Python · oneM2M(Mobius) · Gemini API · Drools · Vue 3 · Arduino</p>
+            <p class="case-note">한계: 센서가 한 값에 붙어 버린 고장은 구분하지 못해, 같은 시험에서 1건을 놓쳤습니다. 전신 프로젝트는 제2회 IoT &amp; AI Open Platform Challenge에서 장려상을 받았습니다. 온살핌은 2026년 11월 제3회 CO-SHOW 부스에서 실물을 전시하고 시연했습니다(별도 수상 없음, 사업화 미진행).</p>
+            <p class="card-meta">Python · oneM2M(Mobius) · Gemini API · Ollama · OpenRouter · faster-whisper · Drools · Vue 3 · Arduino</p>
             <p class="case-link"><a href="cases/onsalpim.html">구조와 시험 조건 보기</a><span class="badge">비공개 저장소</span></p>
           </div>
         </article>
@@ -265,10 +265,10 @@
 
         <div class="org org-next" id="lawdict">
           <h3>CG INSIDE</h3>
-          <p class="org-meta">2026.01 · 4인 팀 · 모델링 파트(2인)</p>
-          <h4>국회 법안의 처리 결과를 예측하는 입법 분석 플랫폼, LawDict</h4>
-          <p>의원 정보를 18~20대 '의원 × 대수' 단위로 정규화해 PostgreSQL에 적재하고, 법안 데이터와 결합해 학습 테이블을 만들었습니다. 이어서 계층형 CatBoost 모델을 함께 설계하고 실험해 8개 처리 결과 분류에서 Macro-F1 0.484를 얻었습니다(테스트 법안 10,742건).</p>
-          <p class="case-note">법안 53,709건 수집과 GPT 분석 리포트·챗봇·유사 법안 검색은 팀 결과입니다. 회사 소유 저장소라 코드와 화면은 공개하지 않습니다.</p>
+          <p class="org-meta">2026.01 · 4인 팀 · 모델링 파트(2인 공동)</p>
+          <h4>국회 법안의 처리 결과를 예측하고 유사 법안을 찾는 입법 분석 플랫폼, LawDict</h4>
+          <p>모델링 파트 2인이 함께 18~20대 의원 정보를 '의원 × 대수' 단위로 정규화해 PostgreSQL에 적재하고, 결과 확정 누수 컬럼을 차단한 5단계 계층형 CatBoost로 8개 처리 결과 분류 Macro-F1 0.484를 얻었습니다(테스트 법안 10,742건). 같은 파트에서 BAAI/bge-m3 + pgvector(HNSW) Top-10 유사 법안 검색, 제22대 국회 법안 일일 자동 수집, 기준 시점을 고정한 웹 검색·Pydantic 구조화 LLM 보고서 모듈도 구현했습니다.</p>
+          <p class="case-note">국회 법안 53,709건 초기 수집과 LawDict Assistant 챗봇은 팀 결과(본인 미주도)입니다. 회사 소유 저장소라 코드와 화면은 공개하지 않습니다.</p>
         </div>
       </div>
     </section>
@@ -285,7 +285,7 @@
           <div class="case-body">
             <p class="case-role">캡스톤 디자인 · 5인 팀 · 창의설계경진대회 우수상</p>
             <h3>얼굴이 가려지거나 어두워도 운전자 상태를 읽는 모니터링 시스템, OcclusionGateNet</h3>
-            <p class="case-desc"><strong>담당한 일.</strong> 팀원들과 1,000프레임을 직접 라벨링하고 YOLO-Pose를 근적외선 영상에 맞게 파인튜닝했습니다(mAP50-95 0.788). 얼굴 부위별 차폐 평가셋을 만들고 외부 비교군 평가와 야간 실차 데모를 맡았습니다. 가려진 랜드마크 복원은 초기 조사와 시도 후 제안했고, 최종 구현은 팀장이 완성했습니다.</p>
+            <p class="case-desc"><strong>담당한 일.</strong> 팀원들과 1,000프레임을 직접 라벨링하고 YOLO-Pose 근적외선 적응을 함께 진행했으며(mAP50-95 0.788), 얼굴 부위별 차폐 평가셋 구축, 외부 비교군 6종 통제 비교(팀원 2명과 담당), 야간 실차 데모에 참여했습니다. 가려진 랜드마크 복원은 초기 조사와 시도 후 제안했고, 최종 구현은 팀장이 완성했습니다.</p>
             <dl class="case-results">
               <div><dt>팀 결과 · 시선 분류 F1</dt><dd>가림 없음 0.636, 얼굴 가림 0.583</dd></div>
               <div><dt>팀 결과 · DMD-original 대비</dt><dd>+46.32%</dd></div>
@@ -317,8 +317,28 @@
         </article>
 
         <details class="more">
-          <summary>이전 프로젝트 4개 더 보기</summary>
+          <summary>이전·보조 프로젝트 6개 더 보기</summary>
           <ul class="mini-list">
+            <li class="mini">
+              <div class="mini-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#37352f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5 H20 V18.5 H4 Z"/><path d="M8 9.5 H16 M8 13 H13" stroke="#4f4dc4"/></svg>
+              </div>
+              <div>
+                <p class="mini-meta">개인 · Agent Skills · 2026.10 – 11</p>
+                <h4>My-skills</h4>
+                <p>Claude Code·claude.ai용 버전 관리 Agent Skill 4종(아키텍처·PRD·MVP 기획, UI 리뷰). 회귀 평가 케이스(evals), 채점·타이밍 하네스, 정적 검사 스크립트 포함. 비공개 저장소</p>
+              </div>
+            </li>
+            <li class="mini">
+              <div class="mini-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#37352f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 V6 M4 18 H20"/><path d="M7 15 L11 11 L14 13 L19 8" stroke="#4f4dc4"/></svg>
+              </div>
+              <div>
+                <p class="mini-meta">개인 · 데이터 분석 · 2026.06</p>
+                <h4><a href="https://cajsf.github.io/eda-dashboard/" target="_blank" rel="noopener">Gapminder EDA Dashboard</a></h4>
+                <p>142개국 1952–2007 데이터를 인구가중 통계·수렴/발산·충격 탐지로 분석한 R·Quarto 대시보드 및 심화 EDA 보고서 (Software Carpentry 수료)</p>
+              </div>
+            </li>
             <li class="mini">
               <img src="assets/projects/food-allergy.jpg" alt="식품·알레르기·대체식품·교차반응군·사용자 테이블의 ERD" loading="lazy" width="720" height="569" />
               <div>
@@ -363,10 +383,10 @@
         <p class="eyebrow">Skills</p>
         <h2>사용 기술과 적용 프로젝트</h2>
         <dl class="skill-list">
-          <div><dt>LLM·에이전트</dt><dd>Claude·GPT·Gemini API, 멀티 에이전트 업무 설계, Streamable HTTP MCP, 검증 하네스<span><a href="#desk-rpg">AI 직원 팀</a> · <a href="#refundguard">RefundGuard KR</a> · <a href="#onsalpim">온살핌</a></span></dd></div>
+          <div><dt>LLM·에이전트</dt><dd>Claude·GPT·Gemini API, Ollama(로컬 LLM 평가), OpenRouter, Pydantic 구조화 출력, faster-whisper(STT 평가), 멀티 에이전트 업무 설계, Streamable HTTP MCP, 검증 하네스<span><a href="#desk-rpg">AI 직원 팀</a> · <a href="#refundguard">RefundGuard KR</a> · <a href="#onsalpim">온살핌</a> · <a href="#lawdict">LawDict</a></span></dd></div>
           <div><dt>백엔드</dt><dd>Python, Django, FastAPI, Flask<span><a href="#erp">식자재 유통 ERP</a> · <a href="#death-valley-map">Death Valley Map</a> · <a href="#allercheck">AllerCheck</a></span></dd></div>
-          <div><dt>데이터베이스</dt><dd>PostgreSQL, MySQL, SQLite, DuckDB, MongoDB<span><a href="#erp">식자재 유통 ERP</a> · <a href="#lawdict">LawDict</a> · <a href="#death-valley-map">Death Valley Map</a></span></dd></div>
-          <div><dt>데이터·모델링</dt><dd>pandas, GeoPandas, CatBoost, PyTorch, YOLOv8·YOLO-Pose<span><a href="#pyeongtaek">평택시 대시보드</a> · <a href="#lawdict">LawDict</a> · <a href="#occlusiongatenet">OcclusionGateNet</a></span></dd></div>
+          <div><dt>데이터베이스</dt><dd>PostgreSQL(pgvector·HNSW), MySQL, SQLite, DuckDB, MongoDB<span><a href="#erp">식자재 유통 ERP</a> · <a href="#lawdict">LawDict</a> · <a href="#death-valley-map">Death Valley Map</a></span></dd></div>
+          <div><dt>데이터·모델링</dt><dd>pandas, GeoPandas, BAAI/bge-m3, CatBoost, PyTorch, YOLOv8·YOLO-Pose<span><a href="#pyeongtaek">평택시 대시보드</a> · <a href="#lawdict">LawDict</a> · <a href="#occlusiongatenet">OcclusionGateNet</a></span></dd></div>
           <div><dt>프론트엔드·시각화</dt><dd>JavaScript, TypeScript, Next.js, Vue 3, HTMX, Leaflet, Three.js<span><a href="#culture-maker">문화메이커</a> · <a href="#onsalpim">온살핌</a> · <a href="#erp">식자재 유통 ERP</a> · <a href="#pyeongtaek">평택시 대시보드</a></span></dd></div>
           <div><dt>테스트·인프라</dt><dd>Docker, Playwright, pytest, Git<span><a href="#erp">식자재 유통 ERP</a> · <a href="#refundguard">RefundGuard KR</a> · <a href="#desk-rpg">AI 직원 팀</a></span></dd></div>
           <div><dt>하드웨어</dt><dd>Arduino, SolidWorks·3D 프린팅<span><a href="#onsalpim">온살핌</a> · Smart Doorlock</span></dd></div>

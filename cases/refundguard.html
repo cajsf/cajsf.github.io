@@ -46,7 +46,7 @@
         <div><dt>역할</dt><dd>팀 해루 · 기획~배포 전 과정 단독 개발</dd></div>
         <div><dt>수상</dt><dd>2026 비 마이 에이전트 공모전 (20팀 동등 수상, 과기정통부·NIA 주최, (주)카카오 주관)</dd></div>
         <div><dt>상태</dt><dd>MCP 서버 운영 중 (2026.12.25 서버 응답 확인)</dd></div>
-        <div><dt>기술</dt><dd>Python, Streamable HTTP MCP, Docker, NEIS·국세청·LOCALDATA API</dd></div>
+        <div><dt>기술</dt><dd>Python, FastAPI, Uvicorn, Pydantic, Streamable HTTP MCP, Docker, NEIS·국세청·LOCALDATA API</dd></div>
       </dl>
 
       <section>
@@ -70,7 +70,8 @@
         <ul>
           <li><strong>AI는 읽고, 코드는 계산한다.</strong> AI는 기간·금액·이용일 같은 사실만 뽑습니다. 환불액은 Python Decimal 엔진이 계산하므로 같은 입력에는 항상 같은 금액이 나옵니다.</li>
           <li><strong>법령과 권고를 섞지 않는다.</strong> 지켜야 하는 법령 기준과 소비자분쟁해결기준의 권고를 따로 표시합니다.</li>
-          <li><strong>내보내기 전에 한 번 더 본다.</strong> 빈 값이나 내부 변수 이름이 답에 섞이지 않는지 코드가 검사합니다.</li>
+          <li><strong>입력과 출력을 코드로 검사한다.</strong> facts 스키마 검증·지시 문구 제거·이름/전화/주소 서버 측 재마스킹과 출력 검사(output_guard)를 거칩니다.</li>
+          <li><strong>공공데이터 조회 캐시.</strong> LOCALDATA 조회는 내려받은 CSV를 6시간 캐시해 쓰므로, 이 조회에서는 업체명을 외부로 보내지 않습니다.</li>
         </ul>
       </section>
 
@@ -87,7 +88,7 @@
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">항목</th><th scope="col">결과</th><th scope="col">조건</th></tr></thead>
           <tbody>
-            <tr><th scope="row">자동 테스트</th><td class="num">63개</td><td>규칙·계산·서버 응답</td></tr>
+            <tr><th scope="row">자동 테스트</th><td class="num">63개</td><td>규칙·계산·서버 응답 (Golden Vectors 22개 포함)</td></tr>
             <tr><th scope="row">실제 사례 대조</th><td class="num">13건</td><td>판례와 소비자원 사례</td></tr>
             <tr><th scope="row">교차 감사</th><td class="num">결함 21건 수정</td><td>Claude·Codex·Gemini가 서로 검토. 달력 월 계산, 해지일 산입, 중첩 조항 중복 집계 등</td></tr>
           </tbody>

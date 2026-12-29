@@ -44,8 +44,8 @@
       <dl class="facts">
         <div><dt>기간</dt><dd>2026.07 – 12</dd></div>
         <div><dt>역할</dt><dd>4인 팀 병아리 · 커밋 146건 중 111건</dd></div>
-        <div><dt>수상</dt><dd>전신 프로젝트로 제2회 IoT &amp; AI Open Platform Challenge 장려상 (2026.08)</dd></div>
-        <div><dt>기술</dt><dd>Python, oneM2M(Mobius), Gemini API, Drools, Vue 3, Expo, Arduino</dd></div>
+        <div><dt>수상 · 전시</dt><dd>전신 프로젝트로 제2회 IoT &amp; AI Open Platform Challenge 장려상 (2026.08) · 제3회 CO-SHOW 2026 부스 실물 전시·시연 (2026.11, 별도 수상 없음, 사업화 미진행)</dd></div>
+        <div><dt>기술</dt><dd>Python, oneM2M(Mobius), Gemini API, Ollama, OpenRouter, faster-whisper, Drools, Vue 3, Expo, Arduino</dd></div>
       </dl>
 
       <section>
@@ -78,7 +78,8 @@
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">시험</th><th scope="col">결과</th><th scope="col">조건</th></tr></thead>
           <tbody>
-            <tr><th scope="row">잘못된 규칙이 검사를 통과</th><td class="num">0건</td><td>7개 AI 모델 × 같은 206문장. Gemini의 답을 검사 없이 실행했다면 50건</td></tr>
+            <tr><th scope="row">잘못된 규칙이 검사를 통과</th><td class="num">0건</td><td>Ollama 로컬 3종(qwen3:8b, gemma4:e4b, exaone3.5:7.8b) + OpenRouter 3종(data_collection=deny) + Gemini = 7개 모델 × 같은 206문장. Gemini가 만든 규칙을 검사 없이 실행했다면 50건이 잘못 실행</td></tr>
+            <tr><th scope="row">기대 결과 일치율 (Gemini)</th><td class="num">66.5% → 99.5%</td><td>단독 137/206 → 하네스 적용 후 시스템 205/206 (미지원 상대 기준 변경 1건은 안전 되묻기)</td></tr>
             <tr><th scope="row">기기 이상 식별</th><td class="num">0/7 → 7/7</td><td>전원·통신·배터리 고장을 넣은 7개 상황</td></tr>
             <tr><th scope="row">헛알림</th><td class="num">3건 → 1건</td><td>고장을 넣은 11개 상황 전체</td></tr>
             <tr><th scope="row">놓친 위험</th><td class="num">1건 → 1건</td><td>센서 고착. 개선되지 않음</td></tr>
@@ -91,6 +92,7 @@
         <h2>시험을 읽는 법</h2>
         <p>‘전’은 다른 제품이 아니라, 온살핌에서 기기 상태를 먼저 보는 단계만 뺀 것입니다. 이 단계의 효과를 보려고 같은 코드로 비교했습니다.</p>
         <p>기기 두절이 8시간을 넘으면 ‘장치 점검’에 안부 확인 요청을 붙입니다. 그 사이 쓰러졌을 가능성을 지울 수 없기 때문입니다. 이런 요청 2건까지 헛알림으로 세면 온살핌도 3건입니다.</p>
+        <p>음성 정책 입력을 위해 16kHz 모노 WAV 변환 후 Gemini와 로컬 STT(faster-whisper)의 문자 오류율(CER)·숫자 일치·세대 호수(號數) 오인식·지연을 비교하는 평가 도구도 별도로 구현했습니다.</p>
       </section>
 
       <section>
@@ -107,7 +109,7 @@
         <h2>남은 한계</h2>
         <ul>
           <li>센서가 한 값에 붙어 버리면 신호만으로는 구분할 수 없습니다. 문 열림이나 전력 사용량처럼 원리가 다른 센서를 더해야 합니다.</li>
-          <li>하네스가 틀린 규칙을 막은 것이지 AI가 모든 문장을 알아들은 것은 아닙니다. 기대한 결과와 일치한 비율은 모델에 따라 88~100%였습니다.</li>
+          <li>하네스가 틀린 규칙을 막은 것이지 AI가 모든 문장을 알아들은 것은 아닙니다. 하네스 적용 후 기대 결과 일치율은 모델에 따라 88~100%였으며, Gemini 기준으로는 단독 정답률 137/206(66.5%) → 적용 후 시스템 205/206(99.5%)였습니다(미지원 상대 기준 변경 1건은 안전 되묻기).</li>
           <li>실제 돌봄 현장이 아니라 시험 환경에서 확인한 결과입니다.</li>
         </ul>
       </section>

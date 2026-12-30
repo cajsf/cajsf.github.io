@@ -129,19 +129,17 @@
 
         <article class="case" id="onsalpim">
           <figure class="case-media">
-            <picture>
-              <source media="(max-width: 640px)" srcset="assets/diagrams/onsalpim-mobile.svg" width="360" height="627" />
-              <img class="diagram" src="assets/diagrams/onsalpim-card.svg" alt="온살핌 구조도. 담당자의 한국어 문장을 AI가 규칙으로 바꾸고, 코드 하네스가 검사한 뒤, 담당자가 승인하면 규칙 엔진이 oneM2M 기기 데이터를 판정한다." loading="lazy" width="520" height="424" />
-            </picture>
+            <img src="assets/projects/onsalpim-house.webp" alt="제3회 CO-SHOW 2026 부스에 전시한 온살핌 2×2 세대 미니어처 하우스 실물(201·202호 센서 및 배터리 스위치)" loading="lazy" width="1280" height="960" />
+            <figcaption>제3회 CO-SHOW 2026 전시 실물 미니어처 하우스 (201·202호 센서·배터리 모듈)</figcaption>
           </figure>
           <div class="case-body">
             <p class="case-role">4인 팀 · 커밋 146건 중 111건</p>
             <h3>한국어로 돌봄 규칙을 만들고, 사람 문제와 기기 문제를 구분하는 온살핌</h3>
             <p class="case-desc">혼자 사는 어르신 여러 집을 살피는 담당자를 위한 IoT 플랫폼입니다. 담당자가 쓴 문장을 AI가 규칙으로 바꾸면 코드가 장치·범위·충돌을 검사하고, 담당자가 승인해야 실행됩니다. 움직임이 없는 것인지, 기기가 꺼진 것인지도 나눠 알려 줍니다.</p>
             <dl class="case-results">
-              <div><dt>잘못된 규칙이 검사를 통과</dt><dd>0건 (7개 모델 × 206문장)</dd></div>
+              <div><dt>잘못된 규칙 통과</dt><dd>0건 (과잉 차단 0건, 7개 모델 × 206문장)</dd></div>
+              <div><dt>기대 결과 일치율 (Gemini)</dt><dd>66.5% → 99.5%</dd></div>
               <div><dt>기기 이상 식별</dt><dd>0/7 → 7/7 (고장 주입 시험)</dd></div>
-              <div><dt>헛알림</dt><dd>3건 → 1건 (고장 주입 시험)</dd></div>
             </dl>
             <p class="case-note">한계: 센서가 한 값에 붙어 버린 고장은 구분하지 못해, 같은 시험에서 1건을 놓쳤습니다. 전신 프로젝트는 제2회 IoT &amp; AI Open Platform Challenge에서 장려상을 받았습니다. 온살핌은 2026년 11월 제3회 CO-SHOW 부스에서 실물을 전시하고 시연했습니다(별도 수상 없음, 사업화 미진행).</p>
             <p class="card-meta">Python · oneM2M(Mobius) · Gemini API · Ollama · OpenRouter · faster-whisper · Drools · Vue 3 · Arduino</p>
@@ -263,13 +261,30 @@
           </li>
         </ul>
 
-        <div class="org org-next" id="lawdict">
+        <div class="org org-next" id="cg-inside">
           <h3>CG INSIDE</h3>
-          <p class="org-meta">2026.01 · 4인 팀 · 모델링 파트(2인 공동)</p>
-          <h4>국회 법안의 처리 결과를 예측하고 유사 법안을 찾는 입법 분석 플랫폼, LawDict</h4>
-          <p>모델링 파트 2인이 함께 18~20대 의원 정보를 '의원 × 대수' 단위로 정규화해 PostgreSQL에 적재하고, 결과 확정 누수 컬럼을 차단한 5단계 계층형 CatBoost로 8개 처리 결과 분류 Macro-F1 0.484를 얻었습니다(테스트 법안 10,742건). 같은 파트에서 BAAI/bge-m3 + pgvector(HNSW) Top-10 유사 법안 검색, 제22대 국회 법안 일일 자동 수집, 기준 시점을 고정한 웹 검색·Pydantic 구조화 LLM 보고서 모듈도 구현했습니다.</p>
-          <p class="case-note">국회 법안 53,709건 초기 수집과 LawDict Assistant 챗봇은 팀 결과(본인 미주도)입니다. 회사 소유 저장소라 코드와 화면은 공개하지 않습니다.</p>
+          <p class="org-meta">2026.01 · 동계계절학기 현장실습 · 4인 팀 (모델링 파트 2인)</p>
         </div>
+
+        <article class="case compact" id="lawdict">
+          <figure class="case-media">
+            <img src="assets/work/lawdict-report.webp" alt="LawDict PRO REPORT 실행 화면. 전기통신사업법 일부개정법률안의 처리 결과 예측 확률 75.5% 도넛 차트와 법안 분류·제안 이유 요약" loading="lazy" width="1280" height="618" />
+            <figcaption>LawDict PRO REPORT 실제 실행 화면 (AI 모델 예측·분류·제안 이유)</figcaption>
+          </figure>
+          <div class="case-body">
+            <p class="case-role">모델링 파트 2인 공동 · 기존 입법 예측 서비스 Apollo 고도화</p>
+            <h3>국회 법안의 처리 결과를 예측하고 유사 법안을 찾는 입법 분석 플랫폼, LawDict</h3>
+            <p class="case-desc">의안정보·의원정보 PostgreSQL 이중 DB를 ‘의원 × 대수’ 단위로 정규화하고, 다선 의원 정당 누락 버그와 결과 확정 누수 컬럼을 차단해 5단계 계층형 CatBoost 분류기를 학습했습니다. 같은 파트에서 BAAI/bge-m3 + pgvector(HNSW) Top-10 유사 법안 검색, 제22대 법안 일일 자동 수집, 기준 시점 고정 웹검색·Pydantic 구조화 LLM 보고서 모듈을 구현했습니다.</p>
+            <dl class="case-results">
+              <div><dt>1단계 통과·불통과 Macro-F1</dt><dd>0.760 (테스트 10,742건)</dd></div>
+              <div><dt>전체 8분류 Macro-F1</dt><dd>0.484 (클래스 불균형)</dd></div>
+              <div><dt>유사 법안 검색</dt><dd>Top-10 (pgvector HNSW)</dd></div>
+            </dl>
+            <p class="case-note">국회 법안 53,709건 초기 수집과 LawDict Assistant 챗봇·웹 통합은 팀 결과(본인 미주도)입니다. 회사 소유 비공개 저장소라 코드는 공개하지 않고 실행 화면만 첨부했습니다.</p>
+            <p class="card-meta">Python · PostgreSQL · pgvector(HNSW) · CatBoost · BAAI/bge-m3 · OpenAI API · Pydantic · crontab</p>
+            <p class="case-link"><a href="cases/lawdict.html">구현 내용과 화면 보기</a><span class="badge">비공개 저장소</span></p>
+          </div>
+        </article>
       </div>
     </section>
 
